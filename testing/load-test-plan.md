@@ -51,3 +51,9 @@ Dự kiến kiểm thử các chức năng:
 ## 8. Ghi chú
 
 Hiện tại đây là kế hoạch kiểm thử chịu tải. Chưa có kết quả thực tế vì cần chờ hệ thống được triển khai và có môi trường kiểm thử phù hợp.
+
+# SPRINT 1 – CẬP NHẬT KIỂM THỬ TẢI
+
+- Trạng thái: Chưa thực hiện.
+- Lý do: Theo kế hoạch Jira, kiểm thử chịu tải được thực hiện ở các Sprint sau hoặc cuối kỳ.
+- Ghi chú: Tiếp tục sử dụng kế hoạch kiểm thử tải đã chuẩn bị từ Sprint 0.

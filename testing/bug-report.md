@@ -39,3 +39,20 @@ Các lỗi có thể phát sinh trong quá trình kiểm thử:
 ## 6. Tổng kết Sprint 0
 
 Đã chuẩn bị mẫu báo cáo lỗi. Chưa ghi nhận lỗi thực tế vì chưa tiến hành kiểm thử chức năng hoàn chỉnh.
+
+# SPRINT 1 – BUG REPORT
+
+## 1. Thông tin chung
+
+- Dự án: ZEROCHAPTER
+- Sprint: Sprint 1
+- Người thực hiện: TV7 (Nhi)
+
+## 2. Danh sách lỗi
+
+Hiện chưa ghi nhận lỗi thực tế.
+Các lỗi sẽ được cập nhật trong quá trình kiểm thử Sprint 1.
+
+## 3. Kiểm thử lại
+
+Các lỗi sau khi được nhóm sửa sẽ được kiểm thử lại và cập nhật trạng thái.

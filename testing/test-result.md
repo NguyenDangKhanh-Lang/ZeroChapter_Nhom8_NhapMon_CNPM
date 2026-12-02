@@ -29,3 +29,20 @@ Tạo mẫu ghi nhận kết quả kiểm thử để sử dụng khi thực hi�
 - Đã chuẩn bị mẫu test result.
 - Chưa thực hiện kiểm thử chức năng thực tế.
 - Kết quả kiểm thử sẽ được cập nhật trong Sprint 1.
+
+
+# SPRINT 1 – TEST RESULT
+
+## 1. Thông tin chung
+
+- Dự án: ZEROCHAPTER
+- Sprint: Sprint 1
+- Người thực hiện: TV7 (Nhi)
+- Nhiệm vụ: Kiểm thử chức năng cốt lõi
+
+## 2. Kết quả kiểm thử
+
+| Mã TC | Chức năng kiểm thử | Kết quả | Ghi chú |
+|---|---|---|---|
+| TC01 | Truy cập trang chủ | Not Run | Chưa kiểm thử |
+| TC02 | Xem danh sách truyện | Not Run | Chưa kiểm thử |
