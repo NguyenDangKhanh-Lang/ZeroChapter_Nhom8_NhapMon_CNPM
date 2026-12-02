@@ -3,74 +3,56 @@
 ## 1. Thông tin chung
 
 - Dự án: ZeroChapter – Nền tảng đọc truyện trực tuyến
-- Sprint: Sprint 2
-- Người phụ trách: TV7
-- Nhiệm vụ: Task 20 – Ghi lỗi lên Jira và kiểm thử lại sau khi sửa
+- Sprint: Sprint 0
+- Người thực hiện: TV7
+- Nhiệm vụ: Chuẩn bị mẫu ghi nhận lỗi
 
 ## 2. Mục đích
 
-Ghi nhận các lỗi phát hiện trong quá trình kiểm thử, mô tả cách tái hiện lỗi, xác định mức độ ưu tiên và theo dõi quá trình sửa lỗi trên Jira.
+Tạo mẫu báo cáo lỗi để ghi nhận, theo dõi và kiểm tra lại các lỗi phát hiện trong quá trình kiểm thử ở Sprint 1.
 
-## 3. Danh sách lỗi
+## 3. Phạm vi ghi nhận lỗi
 
-Hiện tại chưa phát hiện lỗi vì dự án chưa có chức năng hoàn chỉnh để kiểm thử thực tế.
+Các lỗi có thể phát sinh trong quá trình kiểm thử:
 
-| STT | Mã Bug Jira | Tên lỗi | Mức độ ưu tiên | Người phụ trách | Trạng thái |
+- Lỗi đăng ký, đăng nhập.
+- Lỗi hiển thị danh sách và nội dung truyện.
+- Lỗi tìm kiếm truyện.
+- Lỗi lưu truyện yêu thích và lịch sử đọc.
+- Lỗi phân quyền giữa khách, thành viên và admin.
+
+## 4. Bảng ghi nhận lỗi
+
+| Mã Bug | Tên lỗi | Mức độ ưu tiên | Các bước tái hiện | Người phụ trách | Trạng thái |
 |---|---|---|---|---|---|
-| 1 | Chưa có | Chưa có lỗi thực tế | - | - | Chưa phát hiện |
+| Chưa có | Chưa ghi nhận lỗi thực tế | - | - | - | Chưa phát hiện |
 
-## 4. Mẫu ghi nhận một lỗi
+## 5. Quy trình xử lý lỗi
 
-Khi phát hiện lỗi, bổ sung thông tin theo mẫu:
+1. Thực hiện kiểm thử và phát hiện lỗi.
+2. Ghi lại các bước tái hiện lỗi.
+3. Tạo Bug trên Jira.
+4. Giao lỗi cho thành viên phụ trách sửa.
+5. Kiểm thử lại sau khi sửa.
+6. Cập nhật trạng thái lỗi trên Jira.
 
-### Bug: [Tên lỗi]
+## 6. Tổng kết Sprint 0
 
-- Mã Bug Jira:
-- Chức năng gặp lỗi:
-- Vai trò người dùng:
-- Mức độ ưu tiên:
-- Người phụ trách:
-- Ngày phát hiện:
+Đã chuẩn bị mẫu báo cáo lỗi. Chưa ghi nhận lỗi thực tế vì chưa tiến hành kiểm thử chức năng hoàn chỉnh.
 
-**Điều kiện trước khi kiểm thử:**
+# SPRINT 1 – BUG REPORT
 
-Mô tả trạng thái hệ thống và tài khoản sử dụng.
+## 1. Thông tin chung
 
-**Các bước tái hiện lỗi:**
+- Dự án: ZEROCHAPTER
+- Sprint: Sprint 1
+- Người thực hiện: TV7 (Nhi)
 
-1. Bước 1:
-2. Bước 2:
-3. Bước 3:
+## 2. Danh sách lỗi
 
-**Kết quả mong đợi:**
+Hiện chưa ghi nhận lỗi thực tế.
+Các lỗi sẽ được cập nhật trong quá trình kiểm thử Sprint 1.
 
-Mô tả kết quả đúng theo yêu cầu chức năng.
+## 3. Kiểm thử lại
 
-**Kết quả thực tế:**
-
-Mô tả vấn đề xảy ra khi thực hiện kiểm thử.
-
-**Minh chứng:**
-
-Đường dẫn ảnh chụp màn hình hoặc video nếu có.
-
-**Kết quả kiểm thử lại:**
-
-- Chưa kiểm thử lại.
-- Đã sửa và kiểm thử lại thành công.
-- Vẫn còn lỗi.
-
-## 5. Theo dõi và xử lý lỗi
-
-Khi phát hiện lỗi, TV7 thực hiện:
-
-1. Ghi nhận lỗi và các bước tái hiện.
-2. Tạo Bug trên Jira.
-3. Giao lỗi cho thành viên phụ trách chức năng liên quan.
-4. Theo dõi trạng thái sửa lỗi.
-5. Kiểm thử lại sau khi thành viên thông báo đã sửa.
-6. Cập nhật kết quả kiểm thử và trạng thái Bug.
-
-## 6. Kết luận
-
-TV7 chịu trách nhiệm ghi nhận, theo dõi và kiểm thử lại các lỗi trong quá trình phát triển dự án. Các lỗi chỉ được xác nhận đã khắc phục sau khi kiểm thử lại thành công.
+Các lỗi sau khi được nhóm sửa sẽ được kiểm thử lại và cập nhật trạng thái.
