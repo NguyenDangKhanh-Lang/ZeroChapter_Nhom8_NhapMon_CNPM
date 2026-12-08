@@ -3,54 +3,89 @@
 ## 1. Thông tin chung
 
 - Dự án: ZeroChapter – Nền tảng đọc truyện trực tuyến
-- Sprint: Sprint 2
-- Người thực hiện: TV7(nhi)
-- Nhiệm vụ: Task 19 – Kiểm thử toàn bộ theo ba vai trò
-- Mục đích: Kiểm tra các chức năng của hệ thống và quyền truy cập của từng vai trò.
+- Sprint: Sprint 0
+- Người thực hiện: TV7 (Nhi)
+- Nhiệm vụ: Chuẩn bị tài liệu kiểm thử
 
-## 2. Kiểm thử vai trò khách (Guest)
+## 2. Mục đích
 
-| Mã TC | Chức năng | Các bước kiểm thử | Kết quả mong đợi |
-|---|---|---|---|
-| TC01 | Xem danh sách truyện | Truy cập trang chủ | Hiển thị danh sách truyện |
-| TC02 | Xem chi tiết truyện | Chọn một truyện | Hiển thị thông tin truyện |
-| TC03 | Tìm kiếm truyện | Nhập tên truyện vào ô tìm kiếm | Hiển thị kết quả phù hợp |
-| TC04 | Lọc thể loại | Chọn một thể loại | Hiển thị truyện thuộc thể loại đã chọn |
-| TC05 | Đọc truyện | Chọn một chương truyện | Hiển thị nội dung chương |
-| TC06 | Truy cập quản trị | Thử truy cập trang quản trị | Không được phép truy cập |
+Xây dựng mẫu test case để sử dụng trong quá trình kiểm thử các chức năng của hệ thống ở Sprint 1.
 
-## 3. Kiểm thử vai trò thành viên (Member)
+## 3. Phạm vi kiểm thử dự kiến
 
-| Mã TC | Chức năng | Các bước kiểm thử | Kết quả mong đợi |
-|---|---|---|---|
-| TC07 | Đăng ký | Nhập thông tin hợp lệ và đăng ký | Tạo tài khoản thành công |
-| TC08 | Đăng nhập | Nhập tài khoản và mật khẩu hợp lệ | Đăng nhập thành công |
-| TC09 | Đăng xuất | Nhấn nút đăng xuất | Kết thúc phiên đăng nhập |
-| TC10 | Xem hồ sơ | Mở trang hồ sơ cá nhân | Hiển thị thông tin thành viên |
-| TC11 | Sửa hồ sơ | Thay đổi thông tin và lưu | Thông tin được cập nhật |
-| TC12 | Thêm yêu thích | Nhấn nút yêu thích truyện | Truyện được thêm vào thư viện |
-| TC13 | Bỏ yêu thích | Nhấn nút bỏ yêu thích | Truyện được xóa khỏi thư viện |
-| TC14 | Xem lịch sử đọc | Mở lịch sử đọc | Hiển thị lịch sử đọc của thành viên |
-| TC15 | Đọc tiếp | Nhấn nút Đọc tiếp | Mở lại chương đã đọc gần nhất |
-| TC16 | Truy cập quản trị | Thử truy cập trang quản trị | Không được phép truy cập |
+- Đăng ký và đăng nhập.
+- Xem danh sách truyện.
+- Tìm kiếm truyện.
+- Xem nội dung truyện và chương.
+- Lưu truyện yêu thích.
+- Theo dõi lịch sử đọc.
+- Kiểm tra quyền truy cập của khách, thành viên và admin.
 
-## 4. Kiểm thử vai trò Admin
+## 4. Bảng Test Case
 
-| Mã TC | Chức năng | Các bước kiểm thử | Kết quả mong đợi |
-|---|---|---|---|
-| TC17 | Đăng nhập Admin | Nhập tài khoản Admin hợp lệ | Đăng nhập thành công |
-| TC18 | Thêm truyện | Nhập thông tin truyện mới | Truyện được thêm thành công |
-| TC19 | Sửa truyện | Chỉnh sửa thông tin truyện | Thông tin được cập nhật |
-| TC20 | Xóa truyện | Thực hiện xóa truyện thử nghiệm | Xóa thành công hoặc có thông báo phù hợp |
-| TC21 | Quản lý chương | Thêm hoặc sửa chương | Dữ liệu chương được cập nhật |
-| TC22 | Quản lý thể loại | Thêm hoặc sửa thể loại | Dữ liệu thể loại được cập nhật |
-| TC23 | Xem tài khoản | Mở danh sách tài khoản | Hiển thị danh sách thành viên |
-| TC24 | Khóa tài khoản | Chọn tài khoản thử nghiệm và khóa | Tài khoản được khóa |
-| TC25 | Mở khóa tài khoản | Mở khóa tài khoản thử nghiệm | Tài khoản hoạt động lại |
+| Mã TC | Chức năng | Các bước kiểm thử | Kết quả mong đợi | Kết quả thực tế | Trạng thái |
+|---|---|---|---|---|---|
+| TC01 | Đăng ký | Nhập thông tin đăng ký hợp lệ | Tạo tài khoản thành công | Chưa kiểm thử | Pending |
+| TC02 | Đăng nhập | Nhập tài khoản và mật khẩu hợp lệ | Đăng nhập thành công | Chưa kiểm thử | Pending |
+| TC03 | Xem danh sách truyện | Mở trang danh sách truyện | Hiển thị danh sách truyện | Chưa kiểm thử | Pending |
+| TC04 | Tìm kiếm truyện | Nhập tên truyện vào ô tìm kiếm | Hiển thị truyện phù hợp | Chưa kiểm thử | Pending |
+| TC05 | Đọc truyện | Chọn một truyện và mở chương | Hiển thị nội dung chương | Chưa kiểm thử | Pending |
+| TC06 | Lưu yêu thích | Chọn chức năng yêu thích | Truyện được lưu | Chưa kiểm thử | Pending |
+| TC07 | Phân quyền | Khách truy cập chức năng admin | Không được phép truy cập | Chưa kiểm thử | Pending |
 
 ## 5. Ghi chú
 
-- Các trường hợp kiểm thử trên là danh sách dự kiến, cần đối chiếu với chức năng thực tế của hệ thống.
-- Chỉ đánh dấu Pass hoặc Fail sau khi đã thực hiện kiểm thử.
-- Nếu chức năng chưa được phát triển hoặc chưa thể kiểm thử, ghi nhận trạng thái Blocked.
-- Không sử dụng dữ liệu thật để thử nghiệm thao tác xóa hoặc khóa tài khoản.
+Các test case trên là kế hoạch kiểm thử ban đầu. Việc thực thi và ghi nhận kết quả sẽ được thực hiện khi các chức năng tương ứng được phát triển ở Sprint 1.
+
+
+
+# SPRINT 1 – TEST CASE
+
+## 1. Thông tin chung
+
+- Dự án: ZEROCHAPTER
+- Sprint: Sprint 1
+- Người thực hiện: TV7 (Nhi)
+- Nhiệm vụ: BDTT-7 – Kiểm thử và chịu tải
+
+## 2. Danh sách trường hợp kiểm thử
+
+### BDTT-2: Trang chủ và đọc truyện cơ bản
+
+| Mã TC | Nội dung kiểm thử | Kết quả mong đợi |
+|---|---|---|
+| TC01 | Truy cập trang chủ | Trang chủ hiển thị đúng |
+| TC02 | Xem danh sách truyện | Hiển thị danh sách truyện |
+| TC03 | Chọn một truyện | Hiển thị thông tin truyện |
+| TC04 | Mở một chương truyện | Hiển thị nội dung chương |
+
+### BDTT-3: Đăng ký, đăng nhập và đăng truyện
+
+| Mã TC | Nội dung kiểm thử | Kết quả mong đợi |
+|---|---|---|
+| TC05 | Đăng ký tài khoản hợp lệ | Tạo tài khoản thành công |
+| TC06 | Đăng ký thiếu thông tin | Hiển thị thông báo phù hợp |
+| TC07 | Đăng nhập hợp lệ | Đăng nhập thành công |
+| TC08 | Đăng nhập sai thông tin | Hiển thị thông báo lỗi |
+| TC09 | Thực hiện đăng truyện | Truyện được đăng theo yêu cầu |
+
+### BDTT-5: Đồng bộ vị trí cuộn trang
+
+| Mã TC | Nội dung kiểm thử | Kết quả mong đợi |
+|---|---|---|
+| TC10 | Cuộn nội dung truyện | Nội dung hiển thị đúng |
+| TC11 | Chuyển sang chương khác | Vị trí cuộn được xử lý theo yêu cầu |
+
+### BDTT-6: Bình luận và đánh giá
+
+| Mã TC | Nội dung kiểm thử | Kết quả mong đợi |
+|---|---|---|
+| TC12 | Gửi bình luận hợp lệ | Bình luận được ghi nhận |
+| TC13 | Gửi bình luận trống | Hệ thống xử lý phù hợp |
+| TC14 | Đánh giá truyện | Đánh giá được ghi nhận |
+
+## 3. Ghi chú
+
+- Các trường hợp trên là dự kiến, cần đối chiếu với yêu cầu chi tiết trên Jira.
+- Chỉ thực hiện kiểm thử khi chức năng đã có phiên bản chạy được.
+- Ghi nhận kết quả thực tế vào test-result.md.
