@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ Sơ Độc Giả - Mộng Văn Các</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar tinh tế */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.6);
+        }
+        /* Hiệu ứng chuyển tab & modal mượt mà */
+        .tab-panel {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Hiệu ứng kính mờ */
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 glass-panel border-b border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo Website Đọc Truyện -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg tracking-tight bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">Mộng Văn Các</span>
+                    <span class="hidden sm:inline-block text-xs text-slate-400 dark:text-slate-500 ml-2 border-l border-slate-200 dark:border-slate-700 pl-2">Không gian độc giả</span>
+                </div>
+            </a>
+
+            <!-- Right Actions: Light/Dark Mode Toggle & Quick Info -->
+            <div class="flex items-center gap-3">
+                <button id="theme-toggle" type="button" aria-label="Chuyển đổi giao diện Sáng/Tối"
+                    class="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all">
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-indigo-600"></i>
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                    <span class="hidden sm:inline" id="theme-label">Chế độ tối</span>
+                </button>
+
+                <div class="h-6 w-px bg-slate-200 dark:bg-slate-800"></div>
+
+                <div class="flex items-center gap-2.5">
+                    <div id="nav-avatar-preview" class="w-8 h-8 rounded-full overflow-hidden ring-2 ring-indigo-500/30 bg-indigo-100 dark:bg-slate-800">
+                        <!-- Rendered by JS -->
+                    </div>
+                    <span id="nav-display-name" class="hidden md:block text-sm font-semibold max-w-[130px] truncate">Lâm Phong</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- PROFILE BANNER & HEADER CARD -->
+        <section class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+            <!-- Cover Art Banner -->
+            <div class="relative h-36 sm:h-48 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 overflow-hidden">
+                <!-- Họa tiết trang trí nghệ thuật -->
+                <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 800 200" preserveAspectRatio="none">
+                    <circle cx="120" cy="40" r="90" fill="white" />
+                    <circle cx="680" cy="160" r="130" fill="white" />
+                    <path d="M0,150 Q250,80 500,150 T800,120 L800,200 L0,200 Z" fill="white" opacity="0.4"/>
+                </svg>
+                <div class="absolute top-4 right-4 flex items-center gap-2 bg-black/25 backdrop-blur-md text-white text-xs font-medium px-3 py-1.5 rounded-full border border-white/15">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span>Cảnh giới: Nguyên Anh Kỳ</span>
+                </div>
+            </div>
+
+            <!-- Profile Details Bar -->
+            <div class="px-5 sm:px-8 pb-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 -mt-14 sm:-mt-16 relative z-10">
+                    <!-- Avatar + Name + Badges -->
+                    <div class="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-5">
+                        <!-- Avatar Wrapper -->
+                        <div class="relative group self-start">
+                            <button type="button" onclick="openAvatarModal()" title="Nhấn để thay đổi ảnh đại diện"
+                                class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl p-1 bg-white dark:bg-slate-900 shadow-xl ring-1 ring-slate-200 dark:ring-slate-700 overflow-hidden block relative cursor-pointer focus:outline-none focus:ring-4 focus:ring-indigo-500/40">
+                                <div id="header-avatar-container" class="w-full h-full rounded-2xl overflow-hidden bg-indigo-50 dark:bg-slate-800 flex items-center justify-center">
+                                    <!-- Avatar rendered via JS -->
+                                </div>
+                                <!-- Hover Overlay -->
+                                <div class="absolute inset-1 rounded-2xl bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-xs font-medium gap-1">
+                                    <i data-lucide="camera" class="w-5 h-5"></i>
+                                    <span>Đổi ảnh</span>
+                                </div>
+                            </button>
+                            <!-- Floating Edit Badge -->
+                            <button type="button" onclick="openAvatarModal()" aria-label="Đổi ảnh đại diện"
+                                class="absolute -bottom-1.5 -right-1.5 w-9 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg flex items-center justify-center border-2 border-white dark:border-slate-900 transition-transform hover:scale-105">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- User Identity -->
+                        <div class="space-y-1.5 pt-1">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <h1 id="header-fullname" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+                                    Lâm Phong
+                                </h1>
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/30">
+                                    <i data-lucide="crown" class="w-3.5 h-3.5 fill-amber-500 text-amber-500"></i>
+                                    Độc Giả VIP
+                                </span>
+                                <span id="header-phone-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                                    <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-500"></i>
+                                    Chưa xác thực SĐT
+                                </span>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500 dark:text-slate-400">
+                                <span id="header-username" class="font-medium text-indigo-600 dark:text-indigo-400">@lamphong_tienhiep</span>
+                                <span class="hidden sm:inline">•</span>
+                                <span class="flex items-center gap-1">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                    Tham gia từ Tháng 08/2024
+                                </span>
+                            </div>
+                            <p id="header-bio" class="text-sm text-slate-600 dark:text-slate-300 max-w-xl line-clamp-2 pt-0.5">
+                                Đam mê tiên hiệp cổ điển, huyền huyễn đại lục và những bộ truyện có chiều sâu tâm lý nhân vật.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Action & Reader Stats -->
+                    <div class="flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end gap-3 pt-2 md:pt-0">
+                        <button type="button" onclick="openAvatarModal()"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-500/30 transition-colors">
+                            <i data-lucide="image-plus" class="w-4 h-4"></i>
+                            Đổi ảnh đại diện
+                        </button>
+
+                        <!-- Mini Stats -->
+                        <div class="grid grid-cols-3 gap-2 sm:gap-4 bg-slate-50 dark:bg-slate-800/70 px-4 py-2.5 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 text-center">
+                            <div>
+                                <div class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">148</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">Truyện đã đọc</div>
+                            </div>
+                            <div class="border-x border-slate-200 dark:border-slate-700 px-2 sm:px-4">
+                                <div class="text-base sm:text-lg font-bold text-indigo-600 dark:text-indigo-400">1,240</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">Chương mở khóa</div>
+                            </div>
+                            <div>
+                                <div class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">312</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">Bình luận</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN 2-COLUMN SETTINGS WORKSPACE -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left Sidebar Navigation (4 cols on desktop) -->
+            <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-800 lg:sticky lg:top-24">
+                <div class="px-3 py-2 mb-1">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Thiết lập tài khoản</h2>
+                </div>
+                <nav class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0" aria-label="Menu cài đặt">
+                    <button type="button" data-tab="profile" onclick="switchTab('profile')"
+                        class="nav-tab-btn flex-shrink-0 flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-md shadow-indigo-500/20">
+                        <i data-lucide="user-cog" class="w-4 h-4"></i>
+                        <span>Thông tin cá nhân</span>
+                    </button>
+
+                    <button type="button" data-tab="phone" onclick="switchTab('phone')"
+                        class="nav-tab-btn flex-shrink-0 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                        <span class="flex items-center gap-3">
+                            <i data-lucide="smartphone" class="w-4 h-4"></i>
+                            <span>Xác thực số điện thoại</span>
+                        </span>
+                        <span id="sidebar-phone-dot" class="w-2 h-2 rounded-full bg-amber-500" title="Chưa xác thực"></span>
+                    </button>
+
+                    <button type="button" data-tab="security" onclick="switchTab('security')"
+                        class="nav-tab-btn flex-shrink-0 flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                        <i data-lucide="lock-keyhole" class="w-4 h-4"></i>
+                        <span>Đổi mật khẩu & Bảo mật</span>
+                    </button>
+                </nav>
+
+                <!-- Reading Preference Info Card (Desktop Only) -->
+                <div class="hidden lg:block mt-4 p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-indigo-50/60 dark:from-slate-800/60 dark:to-indigo-950/30 border border-slate-200/60 dark:border-slate-800">
+                    <div class="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold text-xs mb-1.5">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>Bảo vệ tài khoản độc giả</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Xác thực số điện thoại giúp bảo vệ tủ truyện, số dư Linh Thạch và khôi phục tài khoản nhanh chóng khi quên mật khẩu.
+                    </p>
+                </div>
+            </aside>
+
+            <!-- Right Content Area (8 cols on desktop) -->
+            <div class="lg:col-span-8 space-y-6">
+
+                <!-- TAB 1: THÔNG TIN CƠ BẢN -->
+                <section id="panel-profile" class="tab-panel bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 dark:border-slate-800">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-5 mb-6">
+                        <div>
+                            <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white">Thông tin cơ bản</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Cập nhật danh tính hiển thị khi bình luận và giao lưu cùng các đạo hữu.</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                            <i data-lucide="id-card" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <form id="profile-form" class="space-y-5" novalidate>
+                        <!-- Họ và tên -->
+                        <div>
+                            <label for="input-fullname" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                Họ và tên hiển thị <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i data-lucide="user" class="w-4 h-4"></i>
+                                </span>
+                                <input type="text" id="input-fullname" value="Lâm Phong" maxlength="40" required
+                                    placeholder="Nhập họ và tên hoặc bút danh của bạn"
+                                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all text-sm">
+                            </div>
+                            <p id="fullname-error" class="hidden text-xs text-rose-500 mt-1.5 flex items-center gap-1">
+                                <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                                <span>Vui lòng nhập họ và tên (tối thiểu 2 ký tự).</span>
+                            </p>
+                        </div>
+
+                        <!-- Tên người dùng / Username -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="input-username" class="block text-sm font-semibold text-slate-700 dark:text-slate-200">
+                                    Tên người dùng (Username) <span class="text-rose-500">*</span>
+                                </label>
+                                <span id="username-status" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                                    Tên người dùng khả dụng
+                                </span>
+                            </div>
+                            <div class="relative flex rounded-xl shadow-xs">
+                                <span class="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-semibold text-sm">
+                                    @
+                                </span>
+                                <input type="text" id="input-username" value="lamphong_tienhiep" maxlength="25" required
+                                    placeholder="vd: tieu_viem_99"
+                                    class="flex-1 min-w-0 block w-full px-3.5 py-2.5 rounded-r-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all text-sm">
+                            </div>
+                            <p class="text-xs text-slate-400 dark:text-slate-500 mt-1.5">
+                                Chỉ bao gồm chữ cái thường, số và dấu gạch dưới (_). Không chứa dấu cách hoặc ký tự đặc biệt.
+                            </p>
+                        </div>
+
+                        <!-- Giới thiệu ngắn (Bio) -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="input-bio" class="block text-sm font-semibold text-slate-700 dark:text-slate-200">
+                                    Châm ngôn / Giới thiệu bản thân
+                                </label>
+                                <span id="bio-counter" class="text-xs text-slate-400">92/160</span>
+                            </div>
+                            <textarea id="input-bio" rows="3" maxlength="160"
+                                placeholder="Chia sẻ đôi dòng về gu đọc truyện của bạn..."
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all text-sm resize-none">Đam mê tiên hiệp cổ điển, huyền huyễn đại lục và những bộ truyện có chiều sâu tâm lý nhân vật.</textarea>
+                        </div>
+
+                        <!-- Thể loại truyện yêu thích -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+                                Thể loại truyện yêu thích (Chọn tối đa 5)
+                            </label>
+                            <div id="genre-tags" class="flex flex-wrap gap-2">
+                                <!-- Tags generated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
+                            <button type="button" onclick="resetProfileForm()"
+                                class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                                Hoàn tác
+                            </button>
+                            <button type="submit"
+                                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/25 transition-all active:scale-[0.98]">
+                                <i data-lucide="save" class="w-4 h-4"></i>
+                                Lưu thay đổi
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- TAB 2: XÁC THỰC SỐ ĐIỆN THOẠI -->
+                <section id="panel-phone" class="tab-panel hidden bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 dark:border-slate-800">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-5 mb-6">
+                        <div>
+                            <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white">Xác thực số điện thoại</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Tăng cường bảo mật tài khoản và nhận thông báo chương mới qua SMS.</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <i data-lucide="smartphone-nfc" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <!-- Trạng thái xác thực hiện tại -->
+                    <div id="phone-status-banner" class="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25 flex items-start gap-3.5 mb-6">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-sm font-bold text-amber-900 dark:text-amber-300">Số điện thoại chưa được xác thực</h3>
+                            <p class="text-xs text-amber-700/90 dark:text-amber-200/80 mt-1 leading-relaxed">
+                                Vui lòng liên kết số điện thoại chính chủ của bạn. Sau khi xác thực thành công, bạn sẽ nhận được huy hiệu <strong>Độc Giả Tin Cậy</strong> và tặng ngay <strong>50 Linh Thạch</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Form nhập SĐT & OTP -->
+                    <div class="space-y-5">
+                        <div>
+                            <label for="input-phone" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                Số điện thoại (Việt Nam)
+                            </label>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <div class="relative flex-1 flex rounded-xl">
+                                    <span class="inline-flex items-center gap-1.5 px-3.5 rounded-l-xl border border-r-0 border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm">
+                                        <span>🇻🇳</span>
+                                        <span>+84</span>
+                                    </span>
+                                    <input type="tel" id="input-phone" placeholder="0912 345 678" maxlength="12"
+                                        class="flex-1 min-w-0 block w-full px-3.5 py-2.5 rounded-r-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all text-sm">
+                                </div>
+                                <button type="button" id="btn-send-otp" onclick="sendOTP()"
+                                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 disabled:cursor-not-allowed text-white shadow-sm transition-all whitespace-nowrap">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    <span id="btn-send-otp-text">Gửi mã OTP</span>
+                                </button>
+                            </div>
+                            <p id="phone-error" class="hidden text-xs text-rose-500 mt-1.5 flex items-center gap-1">
+                                <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                                <span>Số điện thoại không hợp lệ (VD: 0912345678 hoặc 0381234567).</span>
+                            </p>
+                        </div>
+
+                        <!-- Khu vực nhập mã OTP 6 số (Ẩn mặc định cho tới khi nhấn Gửi mã) -->
+                        <div id="otp-verification-box" class="hidden p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-800 dark:text-white">Nhập mã xác nhận 6 chữ số</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Mã OTP đã được gửi tới số <span id="otp-target-phone" class="font-semibold text-slate-700 dark:text-slate-200"></span></p>
+                                </div>
+                                <!-- Gợi ý mã OTP test trực quan -->
+                                <div class="px-3 py-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-500/20 border border-indigo-200 dark:border-indigo-500/30 text-xs text-indigo-800 dark:text-indigo-300 flex items-center gap-1.5">
+                                    <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                                    <span>Mã OTP thử nghiệm: <strong id="demo-otp-code" class="font-mono tracking-wider text-sm">839201</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- 6 ô nhập OTP -->
+                            <div class="flex items-center justify-center sm:justify-start gap-2 sm:gap-3" id="otp-inputs">
+                                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit w-11 h-12 sm:w-12 sm:h-14 text-center text-lg font-bold rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/20 outline-none transition-all">
+                                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit w-11 h-12 sm:w-12 sm:h-14 text-center text-lg font-bold rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/20 outline-none transition-all">
+                                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit w-11 h-12 sm:w-12 sm:h-14 text-center text-lg font-bold rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/20 outline-none transition-all">
+                                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit w-11 h-12 sm:w-12 sm:h-14 text-center text-lg font-bold rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/20 outline-none transition-all">
+                                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit w-11 h-12 sm:w-12 sm:h-14 text-center text-lg font-bold rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/20 outline-none transition-all">
+                                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit w-11 h-12 sm:w-12 sm:h-14 text-center text-lg font-bold rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/20 outline-none transition-all">
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                                <div class="text-xs text-slate-500 dark:text-slate-400">
+                                    Hiệu lực còn lại: <span id="otp-countdown" class="font-bold text-indigo-600 dark:text-indigo-400">60s</span>
+                                    <button type="button" onclick="fillDemoOTP()" class="ml-3 text-indigo-600 dark:text-indigo-400 underline hover:no-underline font-medium">
+                                        Điền nhanh mã mẫu
+                                    </button>
+                                </div>
+                                <button type="button" onclick="verifyOTP()"
+                                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/20 transition-all">
+                                    <i data-lucide="badge-check" class="w-4 h-4"></i>
+                                    Xác nhận OTP
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: ĐỔI MẬT KHẨU & BẢO MẬT -->
+                <section id="panel-security" class="tab-panel hidden bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 dark:border-slate-800">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-5 mb-6">
+                        <div>
+                            <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white">Đổi mật khẩu</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Sử dụng mật khẩu mạnh để bảo vệ tài khoản và lịch sử đọc truyện của bạn.</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                            <i data-lucide="key-round" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <form id="password-form" class="space-y-5" novalidate>
+                        <!-- Mật khẩu hiện tại -->
+                        <div>
+                            <label for="current-password" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                Mật khẩu hiện tại <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <input type="password" id="current-password" required placeholder="Nhập mật khẩu hiện tại"
+                                    class="w-full pl-4 pr-11 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all text-sm">
+                                <button type="button" onclick="togglePasswordVisibility('current-password', this)" aria-label="Hiện/Ẩn mật khẩu"
+                                    class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Mật khẩu mới + Thanh đo độ mạnh -->
+                        <div>
+                            <label for="new-password" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                Mật khẩu mới <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <input type="password" id="new-password" required placeholder="Tối thiểu 8 ký tự, gồm chữ hoa, số hoặc ký tự đặc biệt"
+                                    class="w-full pl-4 pr-11 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all text-sm">
+                                <button type="button" onclick="togglePasswordVisibility('new-password', this)" aria-label="Hiện/Ẩn mật khẩu"
+                                    class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- Strength Meter -->
+                            <div class="mt-2.5 space-y-1.5">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-slate-500 dark:text-slate-400">Độ mạnh mật khẩu:</span>
+                                    <span id="strength-label" class="font-semibold text-slate-400">Chưa nhập</span>
+                                </div>
+                                <div class="grid grid-cols-4 gap-1.5 h-1.5">
+                                    <div id="str-bar-1" class="rounded-full bg-slate-200 dark:bg-slate-700 transition-colors"></div>
+                                    <div id="str-bar-2" class="rounded-full bg-slate-200 dark:bg-slate-700 transition-colors"></div>
+                                    <div id="str-bar-3" class="rounded-full bg-slate-200 dark:bg-slate-700 transition-colors"></div>
+                                    <div id="str-bar-4" class="rounded-full bg-slate-200 dark:bg-slate-700 transition-colors"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Xác nhận mật khẩu mới -->
+                        <div>
+                            <label for="confirm-password" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                Xác nhận mật khẩu mới <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <input type="password" id="confirm-password" required placeholder="Nhập lại mật khẩu mới"
+                                    class="w-full pl-4 pr-11 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition-all text-sm">
+                                <button type="button" onclick="togglePasswordVisibility('confirm-password', this)" aria-label="Hiện/Ẩn mật khẩu"
+                                    class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <p id="password-match-msg" class="hidden text-xs mt-1.5 flex items-center gap-1"></p>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end">
+                            <button type="submit"
+                                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/25 transition-all active:scale-[0.98]">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                Cập nhật mật khẩu
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL THAY ĐỔI AVATAR (HỆ THỐNG MẶC ĐỊNH & TẢI ẢNH LÊN) -->
+    <div id="avatar-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Thay đổi ảnh đại diện</h3>
+                </div>
+                <button type="button" onclick="closeAvatarModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-5">
+                <!-- Live Preview Bar -->
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                    <div id="modal-live-preview" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden ring-4 ring-indigo-500/25 bg-white dark:bg-slate-800 flex-shrink-0 flex items-center justify-center">
+                        <!-- Live Preview Avatar -->
+                    </div>
+                    <div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-0.5">Xem trước trực tiếp</span>
+                        <h4 id="modal-preview-title" class="text-sm font-bold text-slate-900 dark:text-white">Kiếm Tu Thanh Vân (Mặc định)</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ảnh đại diện sẽ hiển thị trên hồ sơ và khung bình luận truyện.</p>
+                    </div>
+                </div>
+
+                <!-- 2 Tabs Switcher -->
+                <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-800">
+                    <button type="button" id="avatar-tab-preset" onclick="switchAvatarSourceTab('preset')"
+                        class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs transition-all">
+                        <i data-lucide="palette" class="w-4 h-4"></i>
+                        <span>Ảnh mặc định hệ thống</span>
+                    </button>
+                    <button type="button" id="avatar-tab-upload" onclick="switchAvatarSourceTab('upload')"
+                        class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                        <span>Tải ảnh của bạn lên</span>
+                    </button>
+                </div>
+
+                <!-- TAB 1: BỘ SƯU TẬP AVATAR HỆ THỐNG -->
+                <div id="avatar-source-preset" class="space-y-3">
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Chọn một nhân vật đại diện phong cách Tiên Hiệp / Anime / Hiện Đại:</p>
+                    <div id="preset-avatar-grid" class="grid grid-cols-4 sm:grid-cols-5 gap-3 max-h-60 overflow-y-auto p-1">
+                        <!-- 10 SVG Avatars rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- TAB 2: TẢI ẢNH TỪ MÁY TÍNH -->
+                <div id="avatar-source-upload" class="hidden">
+                    <div id="dropzone-area"
+                        class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 rounded-2xl p-8 text-center transition-colors cursor-pointer bg-slate-50/50 dark:bg-slate-800/40">
+                        <input type="file" id="avatar-file-input" accept="image/png, image/jpeg, image/webp, image/gif" class="hidden">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="image-up" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-800 dark:text-white">
+                            Kéo thả ảnh vào đây hoặc <span class="text-indigo-600 dark:text-indigo-400 underline">chọn tệp từ thiết bị</span>
+                        </p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+                            Hỗ trợ định dạng JPG, PNG, WEBP, GIF (Dung lượng tối đa 5MB)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
+                <button type="button" onclick="closeAvatarModal()"
+                    class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors">
+                    Hủy bỏ
+                </button>
+                <button type="button" onclick="saveAvatarSelection()"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/20 transition-all">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                    Lưu ảnh đại diện
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <script>
+        // ==========================================
+        // 1. DỮ LIỆU AVATAR MẶC ĐỊNH (SVG NGHỆ THUẬT)
+        // ==========================================
+        const PRESET_AVATARS = [
+            {
+                id: 'kiem-tu',
+                name: 'Kiếm Tu Thanh Vân',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient></defs><rect width="120" height="120" fill="url(#g1)"/><circle cx="60" cy="45" r="22" fill="#fde68a"/><path d="M35 110 C35 80, 85 80, 85 110" fill="#e0e7ff"/><path d="M36 42 Q60 15 84 42 Q78 24 60 22 Q42 24 36 42 Z" fill="#1e1b4b"/><path d="M92 25 L75 95" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><circle cx="53" cy="46" r="2.5" fill="#1e1b4b"/><circle cx="67" cy="46" r="2.5" fill="#1e1b4b"/></svg>`
+            },
+            {
+                id: 'tien-nu',
+                name: 'Dao Trì Tiên Tử',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#831843"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs><rect width="120" height="120" fill="url(#g2)"/><circle cx="60" cy="48" r="21" fill="#ffedd5"/><path d="M32 115 C32 82, 88 82, 88 115" fill="#fce7f3"/><path d="M35 50 Q35 18 60 18 Q85 18 85 50 L90 85 L30 85 Z" fill="#1f2937" opacity="0.85"/><circle cx="60" cy="48" r="19" fill="#ffedd5"/><path d="M40 40 Q60 25 80 40" fill="#1f2937"/><circle cx="60" cy="33" r="3" fill="#f43f5e"/><circle cx="53" cy="49" r="2.3" fill="#1f2937"/><circle cx="67" cy="49" r="2.3" fill="#1f2937"/></svg>`
+            },
+            {
+                id: 'ma-ton',
+                name: 'Cửu U Ma Tôn',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#09090b"/><stop offset="100%" stop-color="#7f1d1d"/></linearGradient></defs><rect width="120" height="120" fill="url(#g3)"/><path d="M35 30 L45 15 L52 32 Z" fill="#ef4444"/><path d="M85 30 L75 15 L68 32 Z" fill="#ef4444"/><circle cx="60" cy="50" r="21" fill="#e2e8f0"/><path d="M32 115 C32 80, 88 80, 88 115" fill="#18181b"/><path d="M38 44 Q60 22 82 44" fill="#09090b"/><circle cx="53" cy="50" r="3" fill="#ef4444"/><circle cx="67" cy="50" r="3" fill="#ef4444"/></svg>`
+            },
+            {
+                id: 'hoc-gia',
+                name: 'Thư Sinh Bạch Y',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="120" height="120" fill="url(#g4)"/><circle cx="60" cy="48" r="21" fill="#fef3c7"/><path d="M34 115 C34 80, 86 80, 86 115" fill="#ffffff"/><rect x="46" y="18" width="28" height="12" rx="4" fill="#064e3b"/><circle cx="53" cy="49" r="2.3" fill="#064e3b"/><circle cx="67" cy="49" r="2.3" fill="#064e3b"/><path d="M55 57 Q60 61 65 57" stroke="#064e3b" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+            },
+            {
+                id: 'ho-ly',
+                name: 'Cửu Vĩ Linh Hồ',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c2410c"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect width="120" height="120" fill="url(#g5)"/><polygon points="34,42 40,14 54,34" fill="#fff7ed"/><polygon points="86,42 80,14 66,34" fill="#fff7ed"/><circle cx="60" cy="52" r="22" fill="#fff7ed"/><path d="M34 115 C34 82, 86 82, 86 115" fill="#ffedd5"/><circle cx="52" cy="51" r="2.8" fill="#ea580c"/><circle cx="68" cy="51" r="2.8" fill="#ea580c"/><polygon points="57,57 63,57 60,61" fill="#fb7185"/></svg>`
+            },
+            {
+                id: 'cyber-reader',
+                name: 'Độc Giả Cyber 2099',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs><rect width="120" height="120" fill="url(#g6)"/><circle cx="60" cy="48" r="21" fill="#cbd5e1"/><path d="M33 115 C33 80, 87 80, 87 115" fill="#1e293b"/><rect x="41" y="42" width="38" height="11" rx="5" fill="#38bdf8"/><line x1="45" y1="47" x2="75" y2="47" stroke="#ffffff" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'dan-duoc',
+                name: 'Luyện Đan Đại Sư',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs><rect width="120" height="120" fill="url(#g7)"/><circle cx="60" cy="48" r="21" fill="#fde68a"/><path d="M34 115 C34 80, 86 80, 86 115" fill="#ddd6fe"/><path d="M48 64 L60 82 L72 64 Z" fill="#f8fafc"/><circle cx="53" cy="47" r="2.3" fill="#4c1d95"/><circle cx="67" cy="47" r="2.3" fill="#4c1d95"/></svg>`
+            },
+            {
+                id: 'meo-muop',
+                name: 'Linh Miêu Mê Truyện',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#64748b"/></linearGradient></defs><rect width="120" height="120" fill="url(#g8)"/><polygon points="35,45 38,18 55,36" fill="#f8fafc"/><polygon points="85,45 82,18 65,36" fill="#f8fafc"/><circle cx="60" cy="54" r="24" fill="#f8fafc"/><circle cx="51" cy="52" r="3.5" fill="#0f172a"/><circle cx="69" cy="52" r="3.5" fill="#0f172a"/><ellipse cx="60" cy="59" rx="4" ry="2.5" fill="#f472b6"/></svg>`
+            },
+            {
+                id: 'nu-hiep',
+                name: 'Hồng Y Nữ Hiệp',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><linearGradient id="g9" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#991b1b"/><stop offset="100%" stop-color="#f43f5e"/></linearGradient></defs><rect width="120" height="120" fill="url(#g9)"/><circle cx="60" cy="48" r="21" fill="#ffe4e6"/><path d="M33 115 C33 80, 87 80, 87 115" fill="#be123c"/><path d="M38 43 Q60 20 82 43" fill="#1e293b"/><circle cx="53" cy="49" r="2.4" fill="#1e293b"/><circle cx="67" cy="49" r="2.4" fill="#1e293b"/></svg>`
+            },
+            {
+                id: 'co-trang',
+                name: 'Tiêu Dao Vương Gia',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><defs><linearGradient id="g10" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs><rect width="120" height="120" fill="url(#g10)"/><circle cx="60" cy="48" r="21" fill="#fef3c7"/><path d="M33 115 C33 80, 87 80, 87 115" fill="#1d4ed8"/><rect x="52" y="17" width="16" height="10" rx="2" fill="#fbbf24"/><circle cx="53" cy="49" r="2.3" fill="#1e3a8a"/><circle cx="67" cy="49" r="2.3" fill="#1e3a8a"/></svg>`
+            }
+        ];
+
+        const GENRE_LIST = [
+            'Tiên Hiệp', 'Huyền Huyễn', 'Đô Thị', 'Kiếm Hiệp',
+            'Ngôn Tình', 'Khoa Huyễn', 'Trinh Thám', 'Linh Dị',
+            'Mạt Thế', 'Võng Du', 'Hệ Thống', 'Xuyên Không'
+        ];
+
+        // ==========================================
+        // 2. TRẠNG THÁI ỨNG DỤNG (STATE)
+        // ==========================================
+        const state = {
+            fullName: 'Lâm Phong',
+            username: 'lamphong_tienhiep',
+            bio: 'Đam mê tiên hiệp cổ điển, huyền huyễn đại lục và những bộ truyện có chiều sâu tâm lý nhân vật.',
+            selectedGenres: ['Tiên Hiệp', 'Huyền Huyễn', 'Kiếm Hiệp'],
+            phone: '',
+            isPhoneVerified: false,
+            generatedOTP: '839201',
+            otpTimer: null,
+            // Avatar hiện tại đã lưu
+            currentAvatar: {
+                type: 'preset', // 'preset' | 'upload'
+                presetId: 'kiem-tu',
+                imageUrl: null,
+                label: 'Kiếm Tu Thanh Vân'
+            },
+            // Avatar đang chọn tạm trong Modal
+            tempAvatar: null
+        };
+
+        // ==========================================
+        // 3. KHỞI TẠO GIAO DIỆN KHI LOAD TRANG
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initTheme();
+            renderAllAvatars();
+            renderGenreTags();
+            setupFormListeners();
+            setupOTPInputs();
+            setupAvatarUpload();
+        });
+
+        // ==========================================
+        // 4. CHẾ ĐỘ SÁNG / TỐI (LIGHT / DARK MODE)
+        // ==========================================
+        function initTheme() {
+            const themeBtn = document.getElementById('theme-toggle');
+            const themeLabel = document.getElementById('theme-label');
+            const htmlEl = document.documentElement;
+
+            themeBtn.addEventListener('click', () => {
+                const isDark = htmlEl.classList.toggle('dark');
+                themeLabel.textContent = isDark ? 'Chế độ sáng' : 'Chế độ tối';
+                showToast(
+                    isDark ? 'Đã bật Chế độ tối bảo vệ mắt' : 'Đã chuyển sang Chế độ sáng',
+                    'info'
+                );
+            });
+        }
+
+        // ==========================================
+        // 5. CHUYỂN TAB CÀI ĐẶT
+        // ==========================================
+        function switchTab(tabName) {
+            // Ẩn toàn bộ panel
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            // Hiện panel được chọn
+            const activePanel = document.getElementById(`panel-${tabName}`);
+            if (activePanel) activePanel.classList.remove('hidden');
+
+            // Cập nhật style nút điều hướng
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-tab') === tabName;
+                if (isSelected) {
+                    btn.className = 'nav-tab-btn flex-shrink-0 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-md shadow-indigo-500/20';
+                } else {
+                    btn.className = 'nav-tab-btn flex-shrink-0 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
+                }
+            });
+        }
+
+        // ==========================================
+        // 6. HỆ THỐNG AVATAR (MẶC ĐỊNH & UPLOAD)
+        // ==========================================
+        function getAvatarHTML(avatarObj) {
+            if (avatarObj.type === 'upload' && avatarObj.imageUrl) {
+                return `<img src="${avatarObj.imageUrl}" alt="Avatar người dùng" class="w-full h-full object-cover">`;
+            }
+            const preset = PRESET_AVATARS.find(p => p.id === avatarObj.presetId) || PRESET_AVATARS[0];
+            return preset.svg;
+        }
+
+        function renderAllAvatars() {
+            const html = getAvatarHTML(state.currentAvatar);
+            document.getElementById('header-avatar-container').innerHTML = html;
+            document.getElementById('nav-avatar-preview').innerHTML = html;
+        }
+
+        function openAvatarModal() {
+            state.tempAvatar = { ...state.currentAvatar };
+            renderPresetGrid();
+            updateModalPreview();
+
+            // Mặc định mở tab tương ứng với loại avatar hiện tại
+            switchAvatarSourceTab(state.tempAvatar.type === 'upload' ? 'upload' : 'preset');
+
+            const modal = document.getElementById('avatar-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAvatarModal() {
+            const modal = document.getElementById('avatar-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchAvatarSourceTab(source) {
+            const presetTabBtn = document.getElementById('avatar-tab-preset');
+            const uploadTabBtn = document.getElementById('avatar-tab-upload');
+            const presetBox = document.getElementById('avatar-source-preset');
+            const uploadBox = document.getElementById('avatar-source-upload');
+
+            if (source === 'preset') {
+                presetTabBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs transition-all';
+                uploadTabBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+                presetBox.classList.remove('hidden');
+                uploadBox.classList.add('hidden');
+            } else {
+                uploadTabBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs transition-all';
+                presetTabBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+                uploadBox.classList.remove('hidden');
+                presetBox.classList.add('hidden');
+            }
+        }
+
+        function renderPresetGrid() {
+            const grid = document.getElementById('preset-avatar-grid');
+            grid.innerHTML = PRESET_AVATARS.map(item => {
+                const isSelected = state.tempAvatar.type === 'preset' && state.tempAvatar.presetId === item.id;
+                return `
+                    <button type="button" onclick="selectPresetAvatar('${item.id}')"
+                        class="group flex flex-col items-center gap-1.5 p-2 rounded-2xl border-2 transition-all ${
+                            isSelected
+                            ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-500/15'
+                            : 'border-transparent hover:border-slate-200 dark:hover:border-slate-700 bg-slate-50 dark:bg-slate-800/60'
+                        }">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden shadow-xs group-hover:scale-105 transition-transform">
+                            ${item.svg}
+                        </div>
+                        <span class="text-[11px] font-medium text-slate-700 dark:text-slate-300 text-center line-clamp-1">
+                            ${item.name}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectPresetAvatar(presetId) {
+            const found = PRESET_AVATARS.find(p => p.id === presetId);
+            if (!found) return;
+            state.tempAvatar = {
+                type: 'preset',
+                presetId: found.id,
+                imageUrl: null,
+                label: `${found.name} (Mặc định hệ thống)`
+            };
+            renderPresetGrid();
+            updateModalPreview();
+        }
+
+        function updateModalPreview() {
+            document.getElementById('modal-live-preview').innerHTML = getAvatarHTML(state.tempAvatar);
+            document.getElementById('modal-preview-title').textContent = state.tempAvatar.label;
+        }
+
+        function setupAvatarUpload() {
+            const dropzone = document.getElementById('dropzone-area');
+            const fileInput = document.getElementById('avatar-file-input');
+
+            dropzone.addEventListener('click', () => fileInput.click());
+
+            dropzone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropzone.classList.add('border-indigo-500', 'bg-indigo-50/50', 'dark:bg-indigo-500/10');
+            });
+
+            dropzone.addEventListener('dragleave', () => {
+                dropzone.classList.remove('border-indigo-500', 'bg-indigo-50/50', 'dark:bg-indigo-500/10');
+            });
+
+            dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('border-indigo-500', 'bg-indigo-50/50', 'dark:bg-indigo-500/10');
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    handleImageFile(e.dataTransfer.files[0]);
+                }
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) {
+                    handleImageFile(e.target.files[0]);
+                }
+            });
+        }
+
+        function handleImageFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('Vui lòng chỉ chọn tệp hình ảnh (JPG, PNG, WEBP, GIF).', 'error');
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Kích thước ảnh vượt quá 5MB. Vui lòng chọn ảnh nhẹ hơn.', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                state.tempAvatar = {
+                    type: 'upload',
+                    presetId: null,
+                    imageUrl: event.target.result,
+                    label: `Ảnh tải lên (${file.name})`
+                };
+                updateModalPreview();
+                renderPresetGrid();
+                showToast('Đã tải ảnh xem trước thành công!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveAvatarSelection() {
+            if (!state.tempAvatar) return;
+            state.currentAvatar = { ...state.tempAvatar };
+            renderAllAvatars();
+            closeAvatarModal();
+            showToast('Đã cập nhật ảnh đại diện mới!', 'success');
+        }
+
+        // ==========================================
+        // 7. THÔNG TIN CƠ BẢN & THỂ LOẠI TRUYỆN
+        // ==========================================
+        function renderGenreTags() {
+            const container = document.getElementById('genre-tags');
+            container.innerHTML = GENRE_LIST.map(genre => {
+                const active = state.selectedGenres.includes(genre);
+                return `
+                    <button type="button" onclick="toggleGenre('${genre}')"
+                        class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all border ${
+                            active
+                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                            : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+                        }">
+                        ${active ? '✓ ' : '+ '}${genre}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleGenre(genre) {
+            const idx = state.selectedGenres.indexOf(genre);
+            if (idx > -1) {
+                state.selectedGenres.splice(idx, 1);
+            } else {
+                if (state.selectedGenres.length >= 5) {
+                    showToast('Bạn chỉ có thể chọn tối đa 5 thể loại yêu thích.', 'warning');
+                    return;
+                }
+                state.selectedGenres.push(genre);
+            }
+            renderGenreTags();
+        }
+
+        function setupFormListeners() {
+            // Đếm ký tự Bio
+            const bioInput = document.getElementById('input-bio');
+            const bioCounter = document.getElementById('bio-counter');
+            bioInput.addEventListener('input', () => {
+                bioCounter.textContent = `${bioInput.value.length}/160`;
+            });
+
+            // Validate Username real-time
+            const usernameInput = document.getElementById('input-username');
+            const usernameStatus = document.getElementById('username-status');
+            const reservedNames = ['admin', 'moderator', 'root', 'system', 'mongvancac'];
+
+            usernameInput.addEventListener('input', () => {
+                const val = usernameInput.value.trim();
+                const validRegex = /^[a-z0-9_]{3,25}$/;
+
+                if (!val) {
+                    usernameStatus.innerHTML = `<span class="text-rose-500">Không được để trống</span>`;
+                } else if (!validRegex.test(val)) {
+                    usernameStatus.innerHTML = `<span class="text-rose-500">Chỉ dùng chữ thường, số, dấu _ (3-25 ký tự)</span>`;
+                } else if (reservedNames.includes(val)) {
+                    usernameStatus.innerHTML = `<span class="text-amber-500">Tên người dùng đã tồn tại</span>`;
+                } else {
+                    usernameStatus.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">✓ Tên người dùng khả dụng</span>`;
+                }
+            });
+
+            // Submit Form Thông Tin Cá Nhân
+            document.getElementById('profile-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const fullNameVal = document.getElementById('input-fullname').value.trim();
+                const usernameVal = document.getElementById('input-username').value.trim();
+                const bioVal = document.getElementById('input-bio').value.trim();
+                const fullNameErr = document.getElementById('fullname-error');
+
+                if (fullNameVal.length < 2) {
+                    fullNameErr.classList.remove('hidden');
+                    document.getElementById('input-fullname').focus();
+                    return;
+                }
+                fullNameErr.classList.add('hidden');
+
+                const validRegex = /^[a-z0-9_]{3,25}$/;
+                if (!validRegex.test(usernameVal) || reservedNames.includes(usernameVal)) {
+                    showToast('Tên người dùng không hợp lệ hoặc đã có người sử dụng.', 'error');
+                    usernameInput.focus();
+                    return;
+                }
+
+                // Cập nhật State & UI Header
+                state.fullName = fullNameVal;
+                state.username = usernameVal;
+                state.bio = bioVal;
+
+                document.getElementById('header-fullname').textContent = state.fullName;
+                document.getElementById('nav-display-name').textContent = state.fullName;
+                document.getElementById('header-username').textContent = `@${state.username}`;
+                document.getElementById('header-bio').textContent = state.bio || 'Chưa cập nhật giới thiệu bản thân.';
+
+                showToast('Đã lưu thông tin hồ sơ độc giả thành công!', 'success');
+            });
+
+            // Password Strength & Match Listeners
+            const newPassInput = document.getElementById('new-password');
+            const confirmPassInput = document.getElementById('confirm-password');
+
+            newPassInput.addEventListener('input', () => {
+                evaluatePasswordStrength(newPassInput.value);
+                checkPasswordMatch();
+            });
+            confirmPassInput.addEventListener('input', checkPasswordMatch);
+
+            document.getElementById('password-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const currentPass = document.getElementById('current-password').value;
+                const newPass = newPassInput.value;
+                const confirmPass = confirmPassInput.value;
+
+                if (!currentPass) {
+                    showToast('Vui lòng nhập mật khẩu hiện tại.', 'error');
+                    return;
+                }
+                if (newPass.length < 8) {
+                    showToast('Mật khẩu mới phải có ít nhất 8 ký tự.', 'error');
+                    return;
+                }
+                if (newPass !== confirmPass) {
+                    showToast('Mật khẩu xác nhận không trùng khớp.', 'error');
+                    return;
+                }
+
+                document.getElementById('password-form').reset();
+                evaluatePasswordStrength('');
+                document.getElementById('password-match-msg').classList.add('hidden');
+                showToast('Đổi mật khẩu thành công! Tài khoản đã được bảo vệ.', 'success');
+            });
+        }
+
+        function resetProfileForm() {
+            document.getElementById('input-fullname').value = state.fullName;
+            document.getElementById('input-username').value = state.username;
+            document.getElementById('input-bio').value = state.bio;
+            document.getElementById('bio-counter').textContent = `${state.bio.length}/160`;
+            showToast('Đã khôi phục dữ liệu ban đầu.', 'info');
+        }
+
+        // ==========================================
+        // 8. XÁC THỰC SỐ ĐIỆN THOẠI & OTP
+        // ==========================================
+        function sendOTP() {
+            const phoneInput = document.getElementById('input-phone');
+            const rawPhone = phoneInput.value.replace(/\s+/g, '');
+            const vnPhoneRegex = /^(0[3|5|7|8|9])+([0-9]{8})$/;
+            const phoneErr = document.getElementById('phone-error');
+
+            if (!vnPhoneRegex.test(rawPhone)) {
+                phoneErr.classList.remove('hidden');
+                phoneInput.focus();
+                return;
+            }
+            phoneErr.classList.add('hidden');
+
+            // Tạo mã OTP ngẫu nhiên 6 số
+            state.generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+            document.getElementById('demo-otp-code').textContent = state.generatedOTP;
+            document.getElementById('otp-target-phone').textContent = rawPhone;
+
+            // Hiển thị hộp nhập OTP
+            document.getElementById('otp-verification-box').classList.remove('hidden');
+            document.querySelectorAll('.otp-digit').forEach(inp => inp.value = '');
+            document.querySelector('.otp-digit').focus();
+
+            startOTPCountdown(60);
+            showToast(`Đã gửi mã OTP xác thực tới ${rawPhone}`, 'info');
+        }
+
+        function startOTPCountdown(seconds) {
+            clearInterval(state.otpTimer);
+            const btnSend = document.getElementById('btn-send-otp');
+            const btnText = document.getElementById('btn-send-otp-text');
+            const countdownEl = document.getElementById('otp-countdown');
+
+            let remaining = seconds;
+            btnSend.disabled = true;
+            btnText.textContent = `Gửi lại (${remaining}s)`;
+            countdownEl.textContent = `${remaining}s`;
+
+            state.otpTimer = setInterval(() => {
+                remaining--;
+                if (remaining <= 0) {
+                    clearInterval(state.otpTimer);
+                    btnSend.disabled = false;
+                    btnText.textContent = 'Gửi lại mã OTP';
+                    countdownEl.textContent = 'Hết hạn';
+                } else {
+                    btnText.textContent = `Gửi lại (${remaining}s)`;
+                    countdownEl.textContent = `${remaining}s`;
+                }
+            }, 1000);
+        }
+
+        function setupOTPInputs() {
+            const digits = document.querySelectorAll('.otp-digit');
+            digits.forEach((input, index) => {
+                input.addEventListener('input', (e) => {
+                    e.target.value = e.target.value.replace(/[^0-9]/g, '');
+                    if (e.target.value && index < digits.length - 1) {
+                        digits[index + 1].focus();
+                    }
+                });
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                        digits[index - 1].focus();
+                    }
+                });
+            });
+        }
+
+        function fillDemoOTP() {
+            const digits = document.querySelectorAll('.otp-digit');
+            state.generatedOTP.split('').forEach((char, idx) => {
+                if (digits[idx]) digits[idx].value = char;
+            });
+        }
+
+        function verifyOTP() {
+            const entered = Array.from(document.querySelectorAll('.otp-digit')).map(i => i.value).join('');
+            if (entered.length < 6) {
+                showToast('Vui lòng nhập đủ 6 chữ số mã OTP.', 'warning');
+                return;
+            }
+            if (entered !== state.generatedOTP) {
+                showToast('Mã OTP không chính xác. Vui lòng kiểm tra lại!', 'error');
+                return;
+            }
+
+            // Xác thực thành công!
+            clearInterval(state.otpTimer);
+            state.isPhoneVerified = true;
+            state.phone = document.getElementById('input-phone').value.trim();
+
+            // Ẩn box OTP & cập nhật banner trạng thái
+            document.getElementById('otp-verification-box').classList.add('hidden');
+            document.getElementById('btn-send-otp').disabled = false;
+            document.getElementById('btn-send-otp-text').textContent = 'Đổi số khác';
+
+            const banner = document.getElementById('phone-status-banner');
+            banner.className = 'p-4 rounded-2xl bg-emerald-50/90 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 flex items-start gap-3.5 mb-6';
+            banner.innerHTML = `
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="badge-check" class="w-5 h-5"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-sm font-bold text-emerald-900 dark:text-emerald-300">Số điện thoại đã được xác thực (+84 ${state.phone.replace(/^0/, '')})</h3>
+                    <p class="text-xs text-emerald-700 dark:text-emerald-200/80 mt-1">
+                        Tài khoản của bạn đã kích hoạt lớp bảo mật 2 bước và nhận thưởng 50 Linh Thạch.
+                    </p>
+                </div>
+            `;
+
+            // Cập nhật huy hiệu trên Header & chấm xanh Sidebar
+            const headerBadge = document.getElementById('header-phone-badge');
+            headerBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30';
+            headerBadge.innerHTML = `<i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i> Đã xác thực SĐT`;
+
+            const sidebarDot = document.getElementById('sidebar-phone-dot');
+            sidebarDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+            sidebarDot.title = 'Đã xác thực';
+
+            lucide.createIcons();
+            showToast('Xác thực số điện thoại thành công! +50 Linh Thạch', 'success');
+        }
+
+        // ==========================================
+        // 9. TIỆN ÍCH MẬT KHẨU & TOAST NOTIFICATION
+        // ==========================================
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const isPass = input.type === 'password';
+            input.type = isPass ? 'text' : 'password';
+            btn.innerHTML = isPass
+                ? `<i data-lucide="eye-off" class="w-4 h-4"></i>`
+                : `<i data-lucide="eye" class="w-4 h-4"></i>`;
+            lucide.createIcons();
+        }
+
+        function evaluatePasswordStrength(pass) {
+            const bars = [
+                document.getElementById('str-bar-1'),
+                document.getElementById('str-bar-2'),
+                document.getElementById('str-bar-3'),
+                document.getElementById('str-bar-4')
+            ];
+            const label = document.getElementById('strength-label');
+
+            bars.forEach(b => b.className = 'rounded-full bg-slate-200 dark:bg-slate-700 transition-colors');
+
+            if (!pass) {
+                label.textContent = 'Chưa nhập';
+                label.className = 'font-semibold text-slate-400';
+                return;
+            }
+
+            let score = 0;
+            if (pass.length >= 8) score++;
+            if (/[A-Z]/.test(pass)) score++;
+            if (/[0-9]/.test(pass)) score++;
+            if (/[^A-Za-z0-9]/.test(pass)) score++;
+
+            const configs = [
+                { text: 'Rất yếu', color: 'bg-rose-500', textCol: 'text-rose-500' },
+                { text: 'Yếu', color: 'bg-orange-500', textCol: 'text-orange-500' },
+                { text: 'Trung bình', color: 'bg-amber-500', textCol: 'text-amber-500' },
+                { text: 'Mạnh', color: 'bg-emerald-500', textCol: 'text-emerald-500' }
+            ];
+
+            const activeIdx = Math.max(0, score - 1);
+            for (let i = 0; i <= activeIdx; i++) {
+                bars[i].className = `rounded-full ${configs[activeIdx].color} transition-colors`;
+            }
+            label.textContent = configs[activeIdx].text;
+            label.className = `font-semibold ${configs[activeIdx].textCol}`;
+        }
+
+        function checkPasswordMatch() {
+            const p1 = document.getElementById('new-password').value;
+            const p2 = document.getElementById('confirm-password').value;
+            const msg = document.getElementById('password-match-msg');
+
+            if (!p2) {
+                msg.classList.add('hidden');
+                return;
+            }
+            msg.classList.remove('hidden');
+            if (p1 === p2) {
+                msg.className = 'text-xs mt-1.5 flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium';
+                msg.innerHTML = `<span>✓ Mật khẩu xác nhận trùng khớp</span>`;
+            } else {
+                msg.className = 'text-xs mt-1.5 flex items-center gap-1 text-rose-500 font-medium';
+                msg.innerHTML = `<span>✕ Mật khẩu xác nhận chưa khớp</span>`;
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            const styles = {
+                success: {
+                    bg: 'bg-white dark:bg-slate-900 border-emerald-200 dark:border-emerald-500/40',
+                    iconBg: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400',
+                    icon: 'check-circle-2'
+                },
+                error: {
+                    bg: 'bg-white dark:bg-slate-900 border-rose-200 dark:border-rose-500/40',
+                    iconBg: 'bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400',
+                    icon: 'x-circle'
+                },
+                warning: {
+                    bg: 'bg-white dark:bg-slate-900 border-amber-200 dark:border-amber-500/40',
+                    iconBg: 'bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400',
+                    icon: 'alert-triangle'
+                },
+                info: {
+                    bg: 'bg-white dark:bg-slate-900 border-indigo-200 dark:border-indigo-500/40',
+                    iconBg: 'bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400',
+                    icon: 'info'
+                }
+            };
+
+            const s = styles[type] || styles.info;
+
+            toast.className = `pointer-events-auto flex items-center gap-3 p-3.5 rounded-2xl shadow-xl border ${s.bg} transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <div class="w-8 h-8 rounded-xl ${s.iconBg} flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="${s.icon}" class="w-4 h-4"></i>
+                </div>
+                <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 flex-1">${message}</p>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+    </script>
+</body>
+</html>
