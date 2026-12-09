@@ -374,3 +374,263 @@ button:focus-visible {
     font-size: 10px;
   }
 }
+.library-shell {
+  width: min(1120px, calc(100% - 48px));
+  flex: 1;
+  margin: 0 auto;
+  padding: 56px 0 72px;
+}
+
+.library-heading {
+  margin-bottom: 36px;
+}
+
+.library-heading h1 {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(38px, 6vw, 58px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.library-heading > p:last-child,
+.section-heading p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.library-heading > p:last-child {
+  margin: 12px 0 0;
+}
+
+.library-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.library-tab {
+  position: relative;
+  padding: 12px 16px;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.library-tab:hover,
+.library-tab.is-active {
+  color: var(--accent);
+}
+
+.library-tab.is-active::after {
+  position: absolute;
+  right: 12px;
+  bottom: -1px;
+  left: 12px;
+  height: 2px;
+  background: var(--accent);
+  content: "";
+}
+
+.library-section[hidden] {
+  display: none;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.section-heading p {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
+.item-count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.story-card {
+  min-width: 0;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.story-cover {
+  min-height: 132px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-family: "Playfair Display", serif;
+  font-size: 44px;
+}
+
+.cover-rose {
+  color: #ffe1d8;
+  background: linear-gradient(145deg, #9b5965, #402d42);
+}
+
+.cover-blue {
+  color: #dce9ff;
+  background: linear-gradient(145deg, #4b6f91, #292b43);
+}
+
+.cover-green {
+  color: #e2f1d7;
+  background: linear-gradient(145deg, #557a68, #283b3a);
+}
+
+.story-card-details {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.story-card h3 {
+  margin: 4px 0 5px;
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.story-author,
+.chapter-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.chapter-label {
+  margin-top: 12px;
+  color: var(--text);
+}
+
+.story-card .primary-button,
+.story-card .secondary-button {
+  width: auto;
+  min-height: 38px;
+  margin-top: auto;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+.story-card .secondary-button {
+  margin-top: 16px;
+}
+
+.reading-progress {
+  width: 100%;
+  height: 6px;
+  margin: 12px 0;
+  overflow: hidden;
+  accent-color: var(--accent);
+}
+
+.empty-state {
+  padding: 28px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.reader-dialog {
+  width: min(440px, calc(100% - 32px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 40%);
+}
+
+.reader-dialog::backdrop {
+  background: rgb(10 9 16 / 72%);
+  backdrop-filter: blur(4px);
+}
+
+.reader-dialog-content {
+  padding: 28px;
+}
+
+.reader-dialog h2 {
+  margin: 0 0 10px;
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+}
+
+.reader-dialog-content > p:not(.eyebrow) {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.reader-note {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #191822;
+  font-size: 13px;
+}
+
+.reader-dialog .primary-button {
+  margin-top: 10px;
+}
+
+@media (max-width: 760px) {
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .library-shell {
+    width: min(100% - 32px, 440px);
+    padding: 38px 0 48px;
+  }
+
+  .story-card {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 12px;
+    padding: 11px;
+  }
+
+  .story-cover {
+    min-height: 116px;
+    font-size: 36px;
+  }
+
+  .story-card h3 {
+    font-size: 17px;
+  }
+
+  .reader-dialog-content {
+    padding: 22px;
+  }
+}

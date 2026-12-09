@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171622">
+  <title>Thư viện | ZeroChapter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="library.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="ZeroChapter trang chủ">
+      <span class="brand-mark">Z</span>
+      <span>ZeroChapter</span>
+    </a>
+    <a class="text-button" href="index.html">Tài khoản</a>
+  </header>
+
+  <main class="library-shell">
+    <section class="library-heading">
+      <p class="eyebrow">KHÔNG GIAN CỦA BẠN</p>
+      <h1>Thư viện</h1>
+      <p>Truyện bạn yêu thích và hành trình đọc còn dang dở.</p>
+    </section>
+
+    <nav class="library-tabs" aria-label="Danh mục thư viện">
+      <button class="library-tab is-active" type="button" data-section="favorites">
+        Truyện yêu thích
+      </button>
+      <button class="library-tab" type="button" data-section="history">
+        Lịch sử đọc
+      </button>
+    </nav>
+
+    <section class="library-section" id="favorites-section">
+      <div class="section-heading">
+        <div>
+          <h2>Truyện yêu thích</h2>
+          <p>Những câu chuyện m muốn lưu lại.</p>
+        </div>
+        <span class="item-count" id="favorites-count"></span>
+      </div>
+
+      <div class="story-grid" id="favorites-list"></div>
+      <p class="empty-state" id="favorites-empty" hidden>
+        Chưa có truyện yêu thích nào.
+      </p>
+    </section>
+
+    <section class="library-section" id="history-section" hidden>
+      <div class="section-heading">
+        <div>
+          <h2>Lịch sử đọc</h2>
+          <p>Tiếp tục từ chương gần nhất m đã đọc.</p>
+        </div>
+        <span class="item-count" id="history-count"></span>
+      </div>
+
+      <div class="story-grid" id="history-list"></div>
+      <p class="empty-state" id="history-empty" hidden>
+        Chưa có lịch sử đọc.
+      </p>
+    </section>
+  </main>
+
+  <dialog class="reader-dialog" id="reader-dialog">
+    <div class="reader-dialog-content">
+      <p class="eyebrow">ĐỌC TIẾP</p>
+      <h2 id="reader-story-title"></h2>
+      <p id="reader-chapter-title"></p>
+      <p class="reader-note">
+        Đã mở đúng chương được lưu trong lịch sử đọc.
+      </p>
+      <button class="primary-button" id="close-reader" type="button">Đóng</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <span>ZeroChapter</span>
+    <span>Every Story Begins with a Chapter.</span>
+  </footer>
+</body>
+</html>
