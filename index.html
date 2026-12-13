@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiên Các - Đọc Truyện Tu Tiên Bản Quyền</title>
+  <style>
+    /* ==========================================================================
+       1. BIẾN MÀU SẮC PHONG CÁCH TU TIÊN (SÁNG: THANH NGỌC / TỐI: HUYỀN MẶC)
+       ========================================================================== */
+    :root {
+      --ngoc: #0f766e;           /* Thanh ngọc chủ đạo */
+      --ngoc-dam: #0b5650;       /* Thanh ngọc khi di chuột */
+      --ngoc-nhat: #d8efe9;      /* Nền ngọc dịu */
+      --kim-dan: #c48f29;        /* Vàng kim đan / điểm nhấn */
+      --kim-dan-nhat: #f8eed7;
+      --nen: #f7f9f7;            /* Nền trắng ngà pha sương */
+      --nen-khoi: #ffffff;       /* Nền thẻ / khối nổi */
+      --nen-phu: #edf3ef;        /* Nền phụ thanh dịu */
+      --chu-chinh: #16231e;      /* Chữ mực đậm */
+      --chu-phu: #51645c;        /* Chữ phụ */
+      --vien: #d7e3dc;           /* Viền ngọc mảnh */
+      --bong: 0 6px 18px rgba(15, 50, 40, 0.08);
+      --man-chan: rgba(10, 22, 18, 0.48);
+      --rong-toi-da: 1200px;
+      --cao-header: 64px;
+      --bo-goc: 8px;
+      --bo-goc-nho: 4px;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --ngoc: #2dd4bf;           /* Linh ngọc phát sáng nhẹ trên nền tối */
+      --ngoc-dam: #14b8a6;
+      --ngoc-nhat: #123634;
+      --kim-dan: #eab308;        /* Kim đan rực nhẹ */
+      --kim-dan-nhat: #322814;
+      --nen: #0a1013;            /* Lam đêm huyền mặc */
+      --nen-khoi: #111b20;
+      --nen-phu: #17242a;
+      --chu-chinh: #e8f1ee;
+      --chu-phu: #99afa8;
+      --vien: #22353d;
+      --bong: 0 10px 26px rgba(0, 0, 0, 0.45);
+      --man-chan: rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==========================================================================
+       2. THIẾT LẬP CƠ BẢN & KHUNG CHỜ ẢNH (PLACEHOLDER)
+       ========================================================================== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { overflow-x: clip; scroll-behavior: smooth; }
+    body {
+      font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--nen);
+      color: var(--chu-phu);
+      padding-top: var(--cao-header);
+      line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; color: inherit; }
+    ul, ol { list-style: none; }
+    [hidden] { display: none !important; }
+
+    .container {
+      max-width: var(--rong-toi-da);
+      margin-inline: auto;
+      padding: 16px 14px;
+    }
+
+    /* Khung chờ ảnh bìa, logo, banner & ảnh minh họa truyện */
+    .img-slot, .illus-slot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      background: linear-gradient(145deg, var(--nen-phu), var(--ngoc-nhat));
+      border: 1px dashed color-mix(in srgb, var(--ngoc) 45%, var(--vien));
+      color: var(--chu-phu);
+      overflow: hidden;
+      user-select: none;
+    }
+    .illus-slot {
+      background: linear-gradient(145deg, var(--nen-phu), var(--kim-dan-nhat));
+      border-color: color-mix(in srgb, var(--kim-dan) 55%, var(--vien));
+      border-radius: var(--bo-goc-nho);
+    }
+    .slot-code {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ngoc);
+      letter-spacing: 0.02em;
+      word-break: break-word;
+    }
+    .illus-slot .slot-code { color: var(--kim-dan); }
+    .slot-desc {
+      font-size: 10px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       3. NÚT BẤM & NHÃN PHONG CÁCH TU TIÊN
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--bo-goc-nho);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn--ngoc {
+      background: var(--ngoc);
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .btn--ngoc { color: #06211e; }
+    .btn--ngoc:hover { background: var(--ngoc-dam); }
+
+    .btn--kim {
+      background: linear-gradient(135deg, var(--kim-dan), #b37a18);
+      color: #ffffff;
+    }
+    .btn--vien {
+      background: var(--nen-khoi);
+      color: var(--chu-chinh);
+      border-color: var(--vien);
+    }
+    .btn--vien:hover { border-color: var(--ngoc); color: var(--ngoc); }
+
+    .tag-trang-thai {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 2;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 3px;
+      background: var(--ngoc);
+      color: #fff;
+    }
+    html[data-theme="dark"] .tag-trang-thai { color: #07221f; }
+    .tag-trang-thai--hoan { background: var(--kim-dan); color: #fff !important; }
+
+    .tag-hoi-vien {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 2;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--kim-dan);
+      color: #fff;
+      border-radius: 0 0 0 8px;
+    }
+
+    /* ==========================================================================
+       4. HEADER CỐ ĐỊNH, DROPDOWN THỂ LOẠI & TÌM KIẾM THỜI GIAN THỰC
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 900;
+      background: var(--nen-khoi);
+      border-bottom: 1px solid var(--vien);
+    }
+    .header__inner {
+      max-width: var(--rong-toi-da);
+      height: var(--cao-header);
+      margin-inline: auto;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .menu-toggle, .mfind {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--vien);
+      border-radius: var(--bo-goc-nho);
+      background: var(--nen-phu);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .logo-slot {
+      width: 136px;
+      height: 38px;
+      border-radius: var(--bo-goc-nho);
+      flex-shrink: 0;
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+    }
+    .nav { display: flex; align-items: center; gap: 6px; }
+    .nav__item--dropdown { position: relative; }
+    .nav__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--chu-chinh);
+      border: 0;
+      background: transparent;
+      border-radius: var(--bo-goc-nho);
+      cursor: pointer;
+    }
+    .nav__link:hover { background: var(--nen-phu); color: var(--ngoc); }
+
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(640px, 90vw);
+      background: var(--nen-khoi);
+      border: 1px solid var(--vien);
+      border-radius: var(--bo-goc);
+      box-shadow: var(--bong);
+      padding: 12px;
+      z-index: 50;
+    }
+    .nav-dropdown__list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .nav-dropdown__link {
+      display: block;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: var(--bo-goc-nho);
+      color: var(--chu-phu);
+    }
+    .nav-dropdown__link:hover {
+      background: var(--ngoc-nhat);
+      color: var(--ngoc);
+      font-weight: 600;
+    }
+
+    .utilities {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-wrapper { position: relative; width: 250px; }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 12px;
+      background: var(--nen-phu);
+      border: 1px solid var(--vien);
+      border-radius: 999px;
+    }
+    .search-box:focus-within { border-color: var(--ngoc); }
+    .search-input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 13px;
+      color: var(--chu-chinh);
+    }
+    .search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 100%;
+      max-height: 320px;
+      overflow-y: auto;
+      background: var(--nen-khoi);
+      border: 1px solid var(--vien);
+      border-radius: var(--bo-goc);
+      box-shadow: var(--bong);
+      z-index: 60;
+    }
+    .search-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--vien);
+      cursor: pointer;
+    }
+    .search-item:last-child { border-bottom: 0; }
+    .search-item:hover { background: var(--nen-phu); }
+    .search-thumb { width: 38px; height: 54px; flex-shrink: 0; border-radius: 3px; }
+    .search-info h4 { font-size: 13px; color: var(--chu-chinh); margin-bottom: 2px; }
+    .search-info p { font-size: 11px; color: var(--chu-phu); }
+
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--vien);
+      background: var(--nen-phu);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .theme-switch:hover { border-color: var(--ngoc); }
+
+    .account-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--ngoc);
+      background: var(--ngoc-nhat);
+      color: var(--ngoc);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Thanh tìm kiếm phụ trên mobile */
+    .mobile-search-bar {
+      display: none;
+      padding: 10px 14px;
+      background: var(--nen-khoi);
+      border-bottom: 1px solid var(--vien);
+    }
+    .mobile-search-bar.is-open { display: block; }
+
+    /* ==========================================================================
+       5. KHẨU HIỆU & SLIDER BANNER CHÍNH
+       ========================================================================== */
+    .site-tagline {
+      max-width: var(--rong-toi-da);
+      margin-inline: auto;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .site-tagline__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--kim-dan);
+      box-shadow: 0 0 0 4px var(--kim-dan-nhat);
+    }
+
+    .hero-section { padding-block: 6px 14px; }
+    .hero-slider {
+      position: relative;
+      display: grid;
+      grid-template-areas: "stack";
+      place-items: center;
+      min-height: 240px;
+      overflow: hidden;
+      padding: 10px 0 28px;
+    }
+    .hero-slide {
+      grid-area: stack;
+      width: min(460px, 86vw);
+      aspect-ratio: 3 / 2;
+      border-radius: 12px;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+      box-shadow: var(--bong);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .hero-slide .img-slot { width: 100%; height: 100%; border-radius: 12px; }
+    .hero-slide__caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 12px 14px;
+      background: linear-gradient(180deg, transparent, rgba(8, 22, 19, 0.85));
+      color: #fff;
+      text-align: left;
+    }
+    .hero-slide__caption strong { display: block; font-size: 15px; }
+    .hero-slide__caption span { font-size: 12px; opacity: 0.9; }
+
+    .hero-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: -16px;
+      position: relative;
+      z-index: 5;
+    }
+    .hero-dot {
+      width: 22px;
+      height: 5px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--vien);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .hero-dot.is-active { width: 34px; background: var(--ngoc); }
+
+    .app-tab {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: var(--rong-toi-da);
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+    .app-tab-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 12px;
+      background: var(--nen-khoi);
+      border: 1px solid var(--vien);
+      border-radius: var(--bo-goc-nho);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--chu-chinh);
+      cursor: pointer;
+    }
+    .app-tab-item:hover { border-color: var(--ngoc); color: var(--ngoc); }
+    .app-tab-item--vip {
+      background: var(--ngoc);
+      border-color: var(--ngoc);
+      color: #fff;
+    }
+    html[data-theme="dark"] .app-tab-item--vip { color: #06221e; }
+    .icon-slot { width: 20px; height: 20px; border-radius: 3px; flex-shrink: 0; font-size: 8px; padding: 0; }
+
+    /* ==========================================================================
+       6. BẢNG XẾP HẠNG CHIA TAB & CAROUSEL TRUYỆN MỚI
+       ========================================================================== */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--chu-chinh);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      border-radius: 2px;
+      background: var(--ngoc);
+    }
+    .see-all { font-size: 13px; font-weight: 600; color: var(--ngoc); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid var(--vien);
+      width: 100%;
+    }
+    .tab-btn {
+      position: relative;
+      bottom: -2px;
+      padding: 8px 14px 10px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--chu-phu);
+      cursor: pointer;
+    }
+    .tab-btn.is-active {
+      color: var(--ngoc);
+      border-bottom-color: var(--ngoc);
+    }
+
+    .carousel-wrap { position: relative; }
+    .ranking-grid, .new-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+      padding-bottom: 4px;
+    }
+    .ranking-grid::-webkit-scrollbar, .new-track::-webkit-scrollbar { display: none; }
+    .new-track { cursor: grab; user-select: none; }
+    .new-track.is-dragging { cursor: grabbing; scroll-behavior: auto; }
+
+    .book-card {
+      flex: 0 0 156px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--nen-khoi);
+      border: 1px solid var(--vien);
+      border-radius: var(--bo-goc-nho);
+      padding: 8px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .book-card:hover { transform: translateY(-3px); border-color: var(--ngoc); }
+    .book-cover { position: relative; aspect-ratio: 2 / 3; border-radius: 3px; overflow: hidden; }
+    .book-cover .img-slot { width: 100%; height: 100%; }
+    .rank-badge {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(12, 24, 20, 0.85);
+      color: #fff;
+    }
+    .rank-badge--1 { background: var(--kim-dan); }
+    .rank-badge--2 { background: #64748b; }
+    .rank-badge--3 { background: #b45309; }
+
+    .book-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--chu-chinh);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 38px;
+    }
+    .book-meta { font-size: 11px; color: var(--chu-phu); display: flex; justify-content: space-between; }
+
+    .arrow-btn {
+      position: absolute;
+      top: 42%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--vien);
+      background: var(--nen-khoi);
+      color: var(--chu-chinh);
+      box-shadow: var(--bong);
+      cursor: pointer;
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    .arrow-btn:hover { background: var(--ngoc); color: #fff; border-color: var(--ngoc); }
+    .arrow-btn--prev { left: -10px; }
+    .arrow-btn--next { right: -10px; }
+
+    /* ==========================================================================
+       7. BANNER QUẢNG BÁ HỘI VIÊN
+       ========================================================================== */
+    .vip-banner {
+      background: linear-gradient(135deg, var(--ngoc-dam), #092c29);
+      color: #fff;
+      padding: 18px 0;
+      margin-block: 10px;
+    }
+    .vip-banner__inner {
+      max-width: var(--rong-toi-da);
+      margin-inline: auto;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .vip-banner__img { width: 88px; height: 88px; border-radius: var(--bo-goc); flex-shrink: 0; }
+    .vip-banner__info { flex: 1; }
+    .vip-banner__info h2 { font-size: 18px; margin-bottom: 4px; color: #fff; }
+    .vip-banner__info p { font-size: 13px; opacity: 0.92; }
+
+    /* ==========================================================================
+       8. DANH SÁCH MỚI LÊN CHƯƠNG
+       ========================================================================== */
+    .soft-band { background: var(--nen-phu); padding-block: 14px; }
+    .chapter-list {
+      background: var(--nen-khoi);
+      border: 1px solid var(--vien);
+      border-radius: var(--bo-goc);
+      overflow: hidden;
+    }
+    .chapter-row {
+      display: grid;
+      grid-template-columns: 110px 2.2fr 1.2fr 1.2fr 110px;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--vien);
+      font-size: 13px;
+    }
+    .chapter-row:last-child { border-bottom: 0; }
+    .chapter-row:nth-child(even) { background: var(--nen-phu); }
+    .chapter-row__genre {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ngoc);
+      background: var(--ngoc-nhat);
+      padding: 3px 8px;
+      border-radius: 3px;
+      text-align: center;
+    }
+    .chapter-row__name { font-weight: 700; color: var(--chu-chinh); }
+    .chapter-row__chap { color: var(--ngoc); font-weight: 600; cursor: pointer; }
+    .chapter-row__chap:hover { text-decoration: underline; }
+    .chapter-row__time { text-align: right; font-size: 12px; }
+
+    /* ==========================================================================
+       9. SÁCH HỘI VIÊN 2 CỘT & MINH HỌA TRUYỆN
+       ========================================================================== */
+    .member-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+      gap: 20px;
+    }
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .member-grid .book-card { flex: unset; }
+
+    .aside-box {
+      background: var(--nen-khoi);
+      border: 1px solid var(--vien);
+      border-radius: var(--bo-goc);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .aside-box__title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--chu-chinh);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--vien);
+    }
+    .genre-tags {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .genre-tags a {
+      padding: 6px 8px;
+      border-radius: var(--bo-goc-nho);
+      background: var(--nen-phu);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--chu-chinh);
+    }
+    .genre-tags a:hover { background: var(--ngoc-nhat); color: var(--ngoc); }
+
+    .illus-gallery { display: grid; gap: 10px; }
+    .illus-card { display: grid; gap: 6px; }
+    .illus-box { aspect-ratio: 16 / 9; width: 100%; }
+    .illus-caption { font-size: 12px; font-weight: 600; color: var(--chu-chinh); }
+
+    /* Khám phá theo thể loại (có kèm ảnh minh họa trong truyện) */
+    .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .cat-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--vien);
+      background: var(--nen-khoi);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-tab.is-active {
+      background: var(--ngoc);
+      border-color: var(--ngoc);
+      color: #fff;
+    }
+    html[data-theme="dark"] .cat-tab.is-active { color: #06211e; }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .cat-card {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      background: var(--nen-khoi);
+      border: 1px solid var(--vien);
+      border-radius: var(--bo-goc);
+      padding: 12px;
+    }
+    .cat-card__cover { aspect-ratio: 2 / 3; width: 92px; border-radius: 4px; position: relative; }
+    .cat-card__cover .img-slot { width: 100%; height: 100%; }
+    .cat-card__body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .cat-card__title { font-size: 15px; font-weight: 800; color: var(--chu-chinh); }
+    .cat-card__desc {
+      font-size: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .cat-card__illus { height: 58px; width: 100%; margin-top: 2px; }
+    .cat-card__footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    /* ==========================================================================
+       10. DRAWER TÀI KHOẢN, MODAL NẠP LINH THẠCH / MỞ KHÓA & TOAST
+       ========================================================================== */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--man-chan);
+      z-index: 950;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: min(380px, 90vw);
+      background: var(--nen-khoi);
+      z-index: 1000;
+      padding: 18px;
+      overflow-y: auto;
+      box-shadow: var(--bong);
+      transition: transform 0.25s ease;
+    }
+    .drawer--right { right: 0; transform: translateX(100%); }
+    .drawer--left { left: 0; transform: translateX(-100%); }
+    .drawer.is-open { transform: translateX(0); }
+    .drawer__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--vien);
+      margin-bottom: 14px;
+    }
+    .drawer__close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--vien);
+      background: var(--nen-phu);
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .user-box {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      background: var(--nen-phu);
+      border-radius: var(--bo-goc);
+      margin-bottom: 14px;
+    }
+    .user-avatar { width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0; }
+    .balance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .balance-card {
+      padding: 10px;
+      border-radius: var(--bo-goc-nho);
+      border: 1px solid var(--vien);
+      background: var(--nen-khoi);
+    }
+    .balance-card strong { display: block; font-size: 18px; color: var(--ngoc); }
+    .balance-card--gold strong { color: var(--kim-dan); }
+    .drawer-actions { display: grid; gap: 8px; }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      display: grid;
+      place-items: center;
+      padding: 14px;
+    }
+    .modal__backdrop { position: absolute; inset: 0; background: var(--man-chan); backdrop-filter: blur(2px); }
+    .modal__dialog {
+      position: relative;
+      width: min(460px, 95vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--nen-khoi);
+      border: 1px solid var(--vien);
+      border-radius: var(--bo-goc);
+      padding: 18px;
+      box-shadow: var(--bong);
+      z-index: 1;
+    }
+    .modal__tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .pack-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
+    .pack-item {
+      padding: 10px;
+      border: 1px solid var(--vien);
+      border-radius: var(--bo-goc-nho);
+      background: var(--nen-phu);
+      text-align: left;
+      cursor: pointer;
+    }
+    .pack-item.is-selected { border-color: var(--ngoc); background: var(--ngoc-nhat); }
+    .pack-item strong { display: block; color: var(--chu-chinh); font-size: 13px; }
+    .pack-item span { font-size: 12px; color: var(--kim-dan); font-weight: 700; }
+
+    .gift-row { display: flex; gap: 8px; margin: 10px 0; }
+    .gift-input {
+      flex: 1;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--vien);
+      border-radius: var(--bo-goc-nho);
+      background: var(--nen);
+      font-size: 13px;
+    }
+    .pm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
+    .pm-btn {
+      padding: 9px;
+      border: 1px solid var(--vien);
+      border-radius: var(--bo-goc-nho);
+      background: var(--nen-khoi);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pm-btn.is-selected { border-color: var(--ngoc); background: var(--ngoc-nhat); color: var(--ngoc); }
+    .qr-box {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      background: var(--nen-phu);
+      border-radius: var(--bo-goc-nho);
+      margin: 10px 0;
+      font-size: 12px;
+    }
+    .qr-slot { width: 88px; height: 88px; flex-shrink: 0; border-radius: 4px; }
+
+    /* Thông báo nổi (Toast) */
+    .toaster {
+      position: fixed;
+      right: 14px;
+      bottom: 18px;
+      display: grid;
+      gap: 8px;
+      z-index: 1300;
+    }
+    .toast {
+      min-width: 240px;
+      max-width: 320px;
+      padding: 11px 14px;
+      border-radius: var(--bo-goc-nho);
+      background: var(--chu-chinh);
+      color: var(--nen);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--bong);
+      border-left: 4px solid var(--ngoc);
+    }
+
+    /* ==========================================================================
+       11. FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: var(--nen-phu);
+      border-top: 1px solid var(--vien);
+      padding: 28px 0 18px;
+      margin-top: 24px;
+      font-size: 13px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 20px;
+    }
+    .footer-title { font-size: 14px; font-weight: 800; color: var(--chu-chinh); margin-bottom: 10px; }
+    .footer-links { display: grid; gap: 6px; }
+    .footer-links a:hover { color: var(--ngoc); text-decoration: underline; }
+    .store-slots { display: flex; gap: 8px; flex-wrap: wrap; }
+    .store-slot { width: 118px; height: 38px; border-radius: 4px; }
+    .footer-bottom {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--vien);
+      font-size: 12px;
+    }
+
+    /* ==========================================================================
+       12. ĐÁP ỨNG ĐA MÀN HÌNH (RESPONSIVE)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .member-layout, .footer-grid { grid-template-columns: 1fr; }
+      .member-grid { grid-template-columns: repeat(2, 1fr); }
+      .cat-grid { grid-template-columns: 1fr; }
+      .chapter-row { grid-template-columns: 1fr 1fr; }
+      .chapter-row__genre, .chapter-row__author, .chapter-row__time { display: none; }
+    }
+    @media (max-width: 860px) {
+      .menu-toggle, .mfind { display: inline-flex; }
+      .navigation { display: none; }
+      .header__inner .logo-slot { margin-inline: auto; }
+      .account-btn__label { display: none; }
+      .vip-banner__inner { flex-direction: column; text-align: center; }
+      .app-tab { grid-template-columns: 1fr; }
+      .arrow-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER CỐ ĐỊNH
+       ======================================================================== -->
+  <header class="site-header" role="banner">
+    <div class="header__inner">
+      <button class="menu-toggle" id="openNavBtn" aria-label="Mở danh mục">☰</button>
+
+      <!-- TODO: thêm ảnh sau - Logo thương hiệu Tiên Các -->
+      <a href="#top" title="Tiên Các - Đọc truyện Tu Tiên">
+        <div class="img-slot logo-slot" data-img-slot="logo-chinh">
+          <span class="slot-code">logo-chinh</span>
+          <span class="slot-desc">136×38 (Logo web)</span>
+        </div>
+      </a>
+
+      <div class="navigation">
+        <nav class="nav" aria-label="Điều hướng chính">
+          <div class="nav__item--dropdown" id="genreDropdown">
+            <button class="nav__link" type="button" id="genreToggle" aria-expanded="false">
+              Thể loại ▾
+            </button>
+            <div class="nav-dropdown" id="genreMenu" hidden>
+              <ul class="nav-dropdown__list">
+                <li><a class="nav-dropdown__link" href="#kham-pha" data-filter="tien-hiep">Tiên Hiệp Cổ Điển</a></li>
+                <li><a class="nav-dropdown__link" href="#kham-pha" data-filter="huyen-huyen">Huyền Huyễn</a></li>
+                <li><a class="nav-dropdown__link" href="#kham-pha" data-filter="pham-nhan">Phàm Nhân Lưu</a></li>
+                <li><a class="nav-dropdown__link" href="#kham-pha" data-filter="dan-dao">Đan Đạo & Luyện Khí</a></li>
+                <li><a class="nav-dropdown__link" href="#kham-pha" data-filter="kiem-tu">Kiếm Tu Vấn Đạo</a></li>
+                <li><a class="nav-dropdown__link" href="#kham-pha" data-filter="tran-phap">Trận Pháp & Phù Lục</a></li>
+                <li><a class="nav-dropdown__link" href="#kham-pha" data-filter="hong-hoang">Hồng Hoang Thái Cổ</a></li>
+                <li><a class="nav-dropdown__link" href="#kham-pha" data-filter="he-thong">Hệ Thống Tu Tiên</a></li>
+                <li><a class="nav-dropdown__link" href="#kham-pha" data-filter="tu-chan-hien-dai">Tu Chân Đô Thị</a></li>
+                <li><a class="nav-dropdown__link" href="#kham-pha" data-filter="gia-toc">Gia Tộc Tu Tiên</a></li>
+                <li><a class="nav-dropdown__link" href="#kham-pha" data-filter="truyen-hoan">Truyện Đã Hoàn</a></li>
+                <li><a class="nav-dropdown__link" href="#hoi-vien">Sách Hội Viên</a></li>
+              </ul>
+            </div>
+          </div>
+          <a class="nav__link" href="#bang-xep-hang">Xếp hạng</a>
+          <a class="nav__link" href="#moi-len-chuong">Mới lên chương</a>
+          <a class="nav__link" href="#hoi-vien">Hội viên</a>
+        </nav>
+
+        <div class="utilities">
+          <div class="search-wrapper">
+            <div class="search-box">
+              <span>🔍</span>
+              <input class="search-input" id="searchInput" type="search" placeholder="Tìm tên truyện, tác giả..." autocomplete="off">
+            </div>
+            <div class="search-results" id="searchResults" hidden></div>
+          </div>
+
+          <button class="theme-switch" id="themeToggle" type="button" aria-pressed="false" aria-label="Chuyển giao diện Sáng hoặc Tối">
+            <span id="themeIcon">☀️</span>
+            <span id="themeText">Sáng</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="mfind" id="mobileSearchToggle" aria-label="Mở thanh tìm kiếm">🔍</button>
+
+      <button class="account-btn" id="openAccountBtn" type="button" aria-label="Tài khoản tu sĩ">
+        <span>👤</span>
+        <span class="account-btn__label">Đạo hữu</span>
+      </button>
+    </div>
+
+    <!-- Thanh tìm kiếm trên màn hình nhỏ -->
+    <div class="mobile-search-bar" id="mobileSearchBar">
+      <div class="search-wrapper" style="width: 100%;">
+        <div class="search-box">
+          <span>🔍</span>
+          <input class="search-input" id="mobileSearchInput" type="search" placeholder="Tìm truyện tu tiên...">
+        </div>
+        <div class="search-results" id="mobileSearchResults" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu trượt trên điện thoại -->
+  <aside class="drawer drawer--left" id="navDrawer" aria-hidden="true">
+    <div class="drawer__head">
+      <strong>Danh mục Tu Tiên</strong>
+      <button class="drawer__close" id="closeNavBtn" aria-label="Đóng danh mục">×</button>
+    </div>
+    <div class="drawer-actions" style="margin-bottom: 14px;">
+      <button class="btn btn--vien" id="mobileThemeBtn" type="button">Đổi giao diện Sáng / Tối</button>
+      <button class="btn btn--ngoc" id="mobileTopupBtn" type="button">Nạp Linh Thạch</button>
+    </div>
+    <p class="aside-box__title">Thể loại tu luyện</p>
+    <div class="genre-tags" id="mobileGenreLinks">
+      <a href="#kham-pha" data-filter="tien-hiep">Tiên Hiệp</a>
+      <a href="#kham-pha" data-filter="huyen-huyen">Huyền Huyễn</a>
+      <a href="#kham-pha" data-filter="pham-nhan">Phàm Nhân Lưu</a>
+      <a href="#kham-pha" data-filter="dan-dao">Đan Đạo</a>
+      <a href="#kham-pha" data-filter="kiem-tu">Kiếm Tu</a>
+      <a href="#kham-pha" data-filter="gia-toc">Gia Tộc</a>
+      <a href="#moi-len-chuong">Mới cập nhật</a>
+      <a href="#hoi-vien">Sách hội viên</a>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       NỘI DUNG CHÍNH
+       ======================================================================== -->
+  <main id="top">
+    <div class="site-tagline">
+      <span class="site-tagline__dot"></span>
+      <span>Đọc truyện Tu Tiên &amp; Huyền Huyễn <strong>bản quyền</strong> — Dịch chuẩn từng chương mỗi ngày</span>
+    </div>
+
+    <!-- SLIDER BANNER QUẢNG BÁ -->
+    <section class="hero-section">
+      <div class="container" style="padding-block: 0;">
+        <div class="hero-slider" id="heroSlider">
+          <!-- TODO: thêm ảnh sau - Banner nổi bật 01 -->
+          <div class="hero-slide" data-index="0">
+            <div class="img-slot" data-img-slot="banner-chinh-01">
+              <span class="slot-code">banner-chinh-01</span>
+              <span class="slot-desc">900×600 (Ảnh bìa ngang truyện nổi bật)</span>
+              <div class="hero-slide__caption">
+                <strong>Huyền Giám Tiên Tộc</strong>
+                <span>Gia tộc tu tiên truyền thừa qua nghìn năm</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TODO: thêm ảnh sau - Banner nổi bật 02 -->
+          <div class="hero-slide" data-index="1">
+            <div class="img-slot" data-img-slot="banner-chinh-02">
+              <span class="slot-code">banner-chinh-02</span>
+              <span class="slot-desc">900×600 (Ảnh bìa ngang truyện nổi bật)</span>
+              <div class="hero-slide__caption">
+                <strong>Trận Vấn Trường Sinh</strong>
+                <span>Thân thể yếu ớt, lấy trận pháp chứng đại đạo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TODO: thêm ảnh sau - Banner nổi bật 03 -->
+          <div class="hero-slide" data-index="2">
+            <div class="img-slot" data-img-slot="banner-chinh-03">
+              <span class="slot-code">banner-chinh-03</span>
+              <span class="slot-desc">900×600 (Ảnh bìa ngang truyện nổi bật)</span>
+              <div class="hero-slide__caption">
+                <strong>Sơn Hải Đề Đăng</strong>
+                <span>Cầm đèn soi rọi u minh giữa chốn lưu đày</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-dots" id="heroDots"></div>
+      </div>
+
+      <!-- Thanh tác vụ nhanh -->
+      <div class="app-tab">
+        <button class="app-tab-item" type="button" id="btnHistoryQuick">
+          <!-- TODO: thêm ảnh sau -->
+          <span class="img-slot icon-slot" data-img-slot="icon-lich-su">IC</span>
+          <span>Lịch sử đọc truyện</span>
+        </button>
+        <button class="app-tab-item" type="button" id="btnQuickAccount">
+          <!-- TODO: thêm ảnh sau -->
+          <span class="img-slot icon-slot" data-img-slot="icon-tai-khoan">IC</span>
+          <span>Hồ sơ Tu Sĩ</span>
+        </button>
+        <button class="app-tab-item app-tab-item--vip" type="button" id="btnQuickTopup">
+          <!-- TODO: thêm ảnh sau -->
+          <span class="img-slot icon-slot" data-img-slot="icon-linh-thach">IC</span>
+          <span>Nạp Linh Thạch</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- BẢNG XẾP HẠNG CHIA TAB -->
+    <section class="container" id="bang-xep-hang">
+      <div class="section-head">
+        <h2 class="section-title">Bảng Xếp Hạng Tu Chân</h2>
+        <nav class="tabs" role="tablist" aria-label="Phân loại xếp hạng">
+          <button class="tab-btn is-active" role="tab" data-rank-tab="decu" aria-selected="true">Top Đề cử</button>
+          <button class="tab-btn" role="tab" data-rank-tab="hot" aria-selected="false">Truyện hot</button>
+          <button class="tab-btn" role="tab" data-rank-tab="moi" aria-selected="false">Truyện mới</button>
+        </nav>
+      </div>
+
+      <div class="carousel-wrap">
+        <button class="arrow-btn arrow-btn--prev" id="rankPrev" aria-label="Cuộn sang trái">‹</button>
+        <div class="ranking-grid" id="rankingGrid"></div>
+        <button class="arrow-btn arrow-btn--next" id="rankNext" aria-label="Cuộn sang phải">›</button>
+      </div>
+    </section>
+
+    <!-- BANNER QUẢNG BÁ HỘI VIÊN -->
+    <section class="vip-banner">
+      <div class="vip-banner__inner">
+        <!-- TODO: thêm ảnh sau - Biểu tượng hội viên Kim Đan -->
+        <div class="img-slot vip-banner__img" data-img-slot="banner-hoi-vien">
+          <span class="slot-code">banner-hoi-vien</span>
+          <span class="slot-desc">180×180</span>
+        </div>
+        <div class="vip-banner__info">
+          <h2>Gia nhập Hội Viên Tiên Các — Tự do Đọc Sách Bản Quyền</h2>
+          <p>Đọc kho sách hội viên <strong>KHÔNG GIỚI HẠN</strong> và được giảm ngay <strong>20% Linh Thạch</strong> khi mở khóa chương mới.</p>
+        </div>
+        <button class="btn btn--kim" id="openVipModalBtn" type="button">Đăng ký ngay</button>
+      </div>
+    </section>
+
+    <!-- CAROUSEL TRUYỆN MỚI RA MẮT -->
+    <section class="container">
+      <div class="section-head">
+        <h2 class="section-title">Truyện Mới Ra Mắt</h2>
+        <a class="see-all" href="#moi-len-chuong">Xem toàn bộ →</a>
+      </div>
+      <div class="carousel-wrap">
+        <button class="arrow-btn arrow-btn--prev" id="newPrev" aria-label="Xem truyện trước">‹</button>
+        <div class="new-track" id="newCarousel"></div>
+        <button class="arrow-btn arrow-btn--next" id="newNext" aria-label="Xem truyện tiếp">›</button>
+      </div>
+    </section>
+
+    <!-- DANH SÁCH MỚI LÊN CHƯƠNG -->
+    <section class="soft-band" id="moi-len-chuong">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Mới Lên Chương</h2>
+          <span style="font-size: 12px;">Nhấn vào tên chương để đọc thử hoặc mở khóa</span>
+        </div>
+        <div class="chapter-list" id="chapterList"></div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC SÁCH HỘI VIÊN 2 CỘT & MINH HỌA TRUYỆN -->
+    <section class="container" id="hoi-vien">
+      <div class="member-layout">
+        <!-- Cột trái: Lưới sách hội viên -->
+        <div>
+          <div class="section-head">
+            <h2 class="section-title">Sách Hội Viên</h2>
+            <a class="see-all" href="#kham-pha">Xem toàn bộ →</a>
+          </div>
+          <div class="member-grid" id="memberGrid"></div>
+        </div>
+
+        <!-- Cột phải: Thể loại & Ảnh minh họa cảnh giới bên trong truyện -->
+        <aside>
+          <div class="aside-box">
+            <h3 class="aside-box__title">Thể Loại Tu Tiên</h3>
+            <div class="genre-tags">
+              <a href="#kham-pha" data-filter="tien-hiep">Tiên Hiệp</a>
+              <a href="#kham-pha" data-filter="huyen-huyen">Huyền Huyễn</a>
+              <a href="#kham-pha" data-filter="pham-nhan">Phàm Nhân Lưu</a>
+              <a href="#kham-pha" data-filter="dan-dao">Đan Đạo</a>
+              <a href="#kham-pha" data-filter="kiem-tu">Kiếm Tu</a>
+              <a href="#kham-pha" data-filter="gia-toc">Gia Tộc Tu Tiên</a>
+              <a href="#kham-pha" data-filter="he-thong">Hệ Thống</a>
+              <a href="#kham-pha" data-filter="truyen-hoan">Truyện Đã Hoàn</a>
+            </div>
+          </div>
+
+          <div class="aside-box">
+            <h3 class="aside-box__title">Minh Họa Cảnh Giới Trong Truyện</h3>
+            <div class="illus-gallery">
+              <!-- TODO: thêm ảnh sau - Ảnh minh họa cảnh giới 01 -->
+              <div class="illus-card">
+                <div class="illus-slot illus-box" data-illus-slot="minh-hoa-01">
+                  <span class="slot-code">minh-hoa-01</span>
+                  <span class="slot-desc">Ảnh minh họa: Độ Kiếp Thanh Vân Sơn</span>
+                </div>
+                <span class="illus-caption">Chương 412: Cửu Tiêu Lôi Kiếp giáng xuống Thanh Vân</span>
+              </div>
+              <!-- TODO: thêm ảnh sau - Ảnh minh họa cảnh giới 02 -->
+              <div class="illus-card">
+                <div class="illus-slot illus-box" data-illus-slot="minh-hoa-02">
+                  <span class="slot-code">minh-hoa-02</span>
+                  <span class="slot-desc">Ảnh minh họa: Trận Pháp Bát Quái Huyền Môn</span>
+                </div>
+                <span class="illus-caption">Chương 108: Khai mở Cổ Trận dưới đáy Linh Đàm</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- KHÁM PHÁ THEO THỂ LOẠI (CÓ SẴN Ô ẢNH BÌA & MINH HỌA TRONG TRUYỆN) -->
+    <section class="soft-band" id="kham-pha">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Khám Phá Theo Thể Loại</h2>
+        </div>
+        <div class="cat-tabs" id="catTabs">
+          <button class="cat-tab is-active" data-cat="tien-hiep">#TIÊN HIỆP</button>
+          <button class="cat-tab" data-cat="pham-nhan">#PHÀM NHÂN LƯU</button>
+          <button class="cat-tab" data-cat="gia-toc">#GIA TỘC</button>
+          <button class="cat-tab" data-cat="dan-dao">#ĐAN ĐẠO</button>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <!-- TODO: thêm ảnh sau - Logo ở chân trang -->
+          <div class="img-slot logo-slot" data-img-slot="logo-footer" style="margin-bottom: 10px;">
+            <span class="slot-code">logo-footer</span>
+            <span class="slot-desc">136×38</span>
+          </div>
+          <p><strong>Tiên Các</strong> — Nền tảng đọc truyện Tu Tiên &amp; Huyền Huyễn bản quyền, biên dịch chuẩn xác, cập nhật chương mới mỗi ngày.</p>
+          <p style="margin-top: 6px;">Đường dây nóng: 0702.069.069 — Hộp thư: hotro@tiencac.vn</p>
+        </div>
+
+        <div>
+          <p class="footer-title">Đường Dẫn Hữu Ích</p>
+          <ul class="footer-links">
+            <li><a href="#top">Giới thiệu Tiên Các</a></li>
+            <li><a href="#bang-xep-hang">Bảng xếp hạng tu tiên</a></li>
+            <li><a href="#hoi-vien">Quyền lợi Hội viên</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-title">Pháp Lý &amp; Quy Định</p>
+          <ul class="footer-links">
+            <li><a href="#top">Điều khoản sử dụng</a></li>
+            <li><a href="#top">Chính sách bảo mật</a></li>
+            <li><a href="#top">Chính sách thanh toán &amp; hoàn tiền</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-title">Ứng Dụng &amp; Chứng Nhận</p>
+          <div class="store-slots">
+            <!-- TODO: thêm ảnh sau - Nút tải ứng dụng Android -->
+            <div class="img-slot store-slot" data-img-slot="app-android">
+              <span class="slot-code">app-android</span>
+            </div>
+            <!-- TODO: thêm ảnh sau - Nút tải ứng dụng iOS -->
+            <div class="img-slot store-slot" data-img-slot="app-ios">
+              <span class="slot-code">app-ios</span>
+            </div>
+            <!-- TODO: thêm ảnh sau - Tem Bộ Công Thương -->
+            <div class="img-slot store-slot" data-img-slot="chung-nhan-bct">
+              <span class="slot-code">chung-nhan-bct</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Tiên Các — Bản quyền nội dung thuộc Công ty Cổ phần Tiên Các Việt Nam.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       DRAWER TÀI KHOẢN TU SĨ
+       ======================================================================== -->
+  <div class="backdrop" id="globalBackdrop" hidden></div>
+  <aside class="drawer drawer--right" id="accountDrawer" aria-hidden="true">
+    <div class="drawer__head">
+      <strong>Hồ Sơ Tu Sĩ</strong>
+      <button class="drawer__close" id="closeAccountBtn" aria-label="Đóng hồ sơ">×</button>
+    </div>
+
+    <div class="user-box">
+      <!-- TODO: thêm ảnh sau - Ảnh đại diện tài khoản -->
+      <div class="img-slot user-avatar" data-img-slot="anh-dai-dien">
+        <span class="slot-code" style="font-size: 9px;">anh-dai-dien</span>
+      </div>
+      <div>
+        <strong style="color: var(--chu-chinh); display: block;">Lâm Thanh Vân</strong>
+        <span style="font-size: 12px; color: var(--ngoc);">Cảnh giới: Kim Đan Sơ Kỳ</span>
+      </div>
+    </div>
+
+    <div class="balance-grid">
+      <div class="balance-card">
+        <span style="font-size: 12px;">Linh Thạch hiện có</span>
+        <strong id="stoneBalance">1.250</strong>
+      </div>
+      <div class="balance-card balance-card--gold">
+        <span style="font-size: 12px;">Nguyệt Phiếu</span>
+        <strong id="ticketBalance">18</strong>
+      </div>
+    </div>
+
+    <div class="drawer-actions">
+      <button class="btn btn--ngoc" id="drawerOpenTopupBtn" type="button">Nạp Linh Thạch</button>
+      <button class="btn btn--kim" id="drawerOpenUnlockBtn" type="button">Mở khóa chương mẫu (15 Linh Thạch)</button>
+      <button class="btn btn--vien" id="drawerVoteBtn" type="button">Tặng 1 Nguyệt Phiếu ủng hộ</button>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       MODAL MỞ KHÓA CHƯƠNG & NẠP LINH THẠCH
+       ======================================================================== -->
+  <div class="modal" id="actionModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__dialog">
+      <div class="drawer__head" style="margin-bottom: 10px;">
+        <strong id="modalTitle">Mở Khóa &amp; Nạp Linh Thạch</strong>
+        <button class="drawer__close" id="closeModalBtn" aria-label="Đóng cửa sổ">×</button>
+      </div>
+
+      <div class="modal__tabs">
+        <button class="btn btn--vien" id="switchUnlockTab" type="button" style="flex: 1;">Mở khóa chương</button>
+        <button class="btn btn--ngoc" id="switchTopupTab" type="button" style="flex: 1;">Nạp Linh Thạch</button>
+      </div>
+
+      <!-- Panel 1: Mở khóa chương -->
+      <div id="unlockPanel">
+        <p style="font-size: 13px; margin-bottom: 10px;">
+          Truyện: <strong id="unlockStoryName" style="color: var(--chu-chinh);">Huyền Giám Tiên Tộc</strong><br>
+          Chương: <strong id="unlockChapName" style="color: var(--ngoc);">Chương 842: Lôi Kiếp Giáng Thế</strong>
+        </p>
+
+        <!-- TODO: thêm ảnh sau - Minh họa chương truyện khi mở khóa -->
+        <div class="illus-slot" data-illus-slot="minh-hoa-chuong-mo-khoa" style="height: 92px; margin-bottom: 12px;">
+          <span class="slot-code">minh-hoa-chuong-mo-khoa</span>
+          <span class="slot-desc">Ô chừa ảnh minh họa kèm theo nội dung chương</span>
+        </div>
+
+        <div class="balance-card" style="margin-bottom: 12px;">
+          <span style="font-size: 12px;">Chi phí mở khóa chương (ưu đãi Hội viên -20%)</span>
+          <strong>15 Linh Thạch</strong>
+        </div>
+        <button class="btn btn--ngoc" id="confirmUnlockBtn" type="button" style="width: 100%;">
+          Xác nhận mở khóa chương
+        </button>
+      </div>
+
+      <!-- Panel 2: Nạp Linh Thạch -->
+      <div id="topupPanel" hidden>
+        <p style="font-size: 12px; font-weight: 700;">1. Chọn gói Linh Thạch</p>
+        <div class="pack-grid" id="packGrid">
+          <button class="pack-item is-selected" type="button" data-stones="500" data-price="50.000đ">
+            <strong>500 Linh Thạch</strong>
+            <span>50.000đ</span>
+          </button>
+          <button class="pack-item" type="button" data-stones="1100" data-price="100.000đ">
+            <strong>1.100 Linh Thạch</strong>
+            <span>100.000đ (+10%)</span>
+          </button>
+          <button class="pack-item" type="button" data-stones="2400" data-price="200.000đ">
+            <strong>2.400 Linh Thạch</strong>
+            <span>200.000đ (+20%)</span>
+          </button>
+          <button class="pack-item" type="button" data-stones="3500" data-price="299.000đ">
+            <strong>Gói Hội Viên 30 ngày</strong>
+            <span>299.000đ</span>
+          </button>
+        </div>
+
+        <p style="font-size: 12px; font-weight: 700;">2. Mã quà tặng (Thử nhập: TIENGIOI)</p>
+        <div class="gift-row">
+          <input class="gift-input" id="giftInput" type="text" placeholder="Nhập mã quà tặng...">
+          <button class="btn btn--vien" id="applyGiftBtn" type="button">Áp dụng</button>
+        </div>
+
+        <p style="font-size: 12px; font-weight: 700;">3. Phương thức thanh toán</p>
+        <div class="pm-grid" id="pmGrid">
+          <button class="pm-btn is-selected" type="button" data-pm="Chuyển khoản QR">Chuyển khoản QR</button>
+          <button class="pm-btn" type="button" data-pm="MoMo">MoMo</button>
+          <button class="pm-btn" type="button" data-pm="VNPay">VNPay</button>
+          <button class="pm-btn" type="button" data-pm="ZaloPay">ZaloPay</button>
+        </div>
+
+        <div class="qr-box">
+          <!-- TODO: thêm ảnh sau - Mã QR thanh toán động -->
+          <div class="img-slot qr-slot" data-img-slot="ma-qr-thanh-toan">
+            <span class="slot-code">ma-qr</span>
+            <span class="slot-desc">88×88</span>
+          </div>
+          <div>
+            <strong id="paymentSummary" style="color: var(--chu-chinh); display: block;">Chuyển khoản QR — 50.000đ</strong>
+            <span>Nhận ngay <strong id="rewardStones">500</strong> Linh Thạch sau khi xác nhận giao dịch.</span>
+          </div>
+        </div>
+
+        <button class="btn btn--kim" id="confirmTopupBtn" type="button" style="width: 100%;">
+          Hoàn tất nạp Linh Thạch
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Khung thông báo nổi -->
+  <div class="toaster" id="toaster" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT ĐIỀU KHIỂN TƯƠNG TÁC
+       ======================================================================== -->
+  <script>
+    (function () {
+      /* --------------------------------------------------------------------
+         1. DỮ LIỆU MẪU TRUYỆN TU TIÊN (100% TIẾNG VIỆT)
+         -------------------------------------------------------------------- */
+      const TRUYEN_MAU = [
+        {
+          id: "huyen-giam-tien-toc",
+          ten: "Huyền Giám Tiên Tộc",
+          tacGia: "Quý Việt Nhân",
+          theLoai: "Gia Tộc Tu Tiên",
+          cat: "gia-toc",
+          trangThai: "Đang ra",
+          chuongMoi: "Chương 842: Lôi Kiếp Giáng Thế",
+          soChuong: "842 chương",
+          diem: "4.9",
+          thoiGian: "vừa xong",
+          slotBia: "bia-truyen-01",
+          slotMinhHoa: "minh-hoa-truyen-01",
+          moTa: "Một chiếc Huyền Giám cổ kính dẫn dắt gia tộc nhỏ bé từng bước quật khởi thành tiên tộc trấn áp một phương.",
+          tabs: ["decu", "hot"],
+          hoiVien: false
+        },
+        {
+          id: "tran-van-truong-sinh",
+          ten: "Trận Vấn Trường Sinh",
+          tacGia: "Quan Hư",
+          theLoai: "Phàm Nhân Lưu",
+          cat: "pham-nhan",
+          trangThai: "Đang ra",
+          chuongMoi: "Chương 1210: Bát Quái Linh Trận",
+          soChuong: "1.210 chương",
+          diem: "4.8",
+          thoiGian: "2 phút trước",
+          slotBia: "bia-truyen-02",
+          slotMinhHoa: "minh-hoa-truyen-02",
+          moTa: "Thân thể mang bệnh tật từ nhỏ, Mặc Họa chuyên tâm nghiên cứu trận pháp, từng nét mực vẽ nên con đường trường sinh.",
+          tabs: ["decu", "moi"],
+          hoiVien: true
+        },
+        {
+          id: "nguyen-thuy-phap-tac",
+          ten: "Nguyên Thủy Pháp Tắc",
+          tacGia: "Phi Thiên Ngư",
+          theLoai: "Tiên Hiệp Cổ Điển",
+          cat: "tien-hiep",
+          trangThai: "Đang ra",
+          chuongMoi: "Chương 654: Kiếm Khí Phá Hư Không",
+          soChuong: "654 chương",
+          diem: "4.7",
+          thoiGian: "6 phút trước",
+          slotBia: "bia-truyen-03",
+          slotMinhHoa: "minh-hoa-truyen-03",
+          moTa: "Thế giới tu chân sụp đổ, pháp tắc cổ xưa tái hiện, thiếu niên mang theo đạo cốt nghịch thiên tiến bước.",
+          tabs: ["decu", "hot"],
+          hoiVien: false
+        },
+        {
+          id: "ai-bao-han-tu-tien",
+          ten: "Ai Bảo Hắn Tu Tiên!",
+          tacGia: "Tối Bạch Đích Ô Nha",
+          theLoai: "Tiên Hiệp",
+          cat: "tien-hiep",
+          trangThai: "Đã Hoàn",
+          chuongMoi: "Chương 2038: Phi Thăng Thượng Giới",
+          soChuong: "2.038 chương",
+          diem: "4.9",
+          thoiGian: "12 phút trước",
+          slotBia: "bia-truyen-04",
+          slotMinhHoa: "minh-hoa-truyen-04",
+          moTa: "Lục Dương bước chân vào Vấn Đạo Tông với tư chất bình thường nhưng đầu óc quái chiêu khiến cả tu chân giới dở khóc dở cười.",
+          tabs: ["decu", "hot"],
+          hoiVien: true
+        },
+        {
+          id: "son-hai-de-dang",
+          ten: "Sơn Hải Đề Đăng",
+          tacGia: "Dược Thiên Sầu",
+          theLoai: "Huyền Huyễn",
+          cat: "tien-hiep",
+          trangThai: "Đã Hoàn",
+          chuongMoi: "Chương 1580: Đèn Tắt Hồn Về",
+          soChuong: "1.580 chương",
+          diem: "4.6",
+          thoiGian: "18 phút trước",
+          slotBia: "bia-truyen-05",
+          slotMinhHoa: "minh-hoa-truyen-05",
+          moTa: "Giữa chốn lưu đày toàn tu sĩ bị phế tu vi, Sư Xuân cầm ngọn đèn sơn hải mở ra cục diện kinh thiên.",
+          tabs: ["decu", "moi"],
+          hoiVien: true
+        },
+        {
+          id: "thanh-van-dan-ton",
+          ten: "Thanh Vân Đan Tôn",
+          tacGia: "Mặc Vũ Thanh",
+          theLoai: "Đan Đạo",
+          cat: "dan-dao",
+          trangThai: "Đang ra",
+          chuongMoi: "Chương 495: Cửu Chuyển Kim Đan",
+          soChuong: "495 chương",
+          diem: "4.7",
+          thoiGian: "25 phút trước",
+          slotBia: "bia-truyen-06",
+          slotMinhHoa: "minh-hoa-truyen-06",
+          moTa: "Lò luyện đan chín tầng xoay chuyển càn khôn, một viên linh đan có thể đổi vận mệnh của cả tông môn.",
+          tabs: ["hot", "moi"],
+          hoiVien: true
+        },
+        {
+          id: "pham-nhan-truong-sinh-lo",
+          ten: "Phàm Nhân Trường Sinh Lộ",
+          tacGia: "Lạc Diệp Sơn",
+          theLoai: "Phàm Nhân Lưu",
+          cat: "pham-nhan",
+          trangThai: "Đã Hoàn",
+          chuongMoi: "Chương 1120: Đại Đạo Vô Hình",
+          soChuong: "1.120 chương",
+          diem: "4.8",
+          thoiGian: "40 phút trước",
+          slotBia: "bia-truyen-07",
+          slotMinhHoa: "minh-hoa-truyen-07",
+          moTa: "Không hệ thống, không huyết mạch thần thú, chỉ có sự cẩn trọng và bền bỉ suốt nghìn năm tu luyện.",
+          tabs: ["hot", "moi"],
+          hoiVien: true
+        },
+        {
+          id: "thai-co-kiem-vuc",
+          ten: "Thái Cổ Kiếm Vực",
+          tacGia: "Tử Tiêu Kiếm",
+          theLoai: "Kiếm Tu",
+          cat: "dan-dao",
+          trangThai: "Đang ra",
+          chuongMoi: "Chương 330: Một Kiếm Trảm Yêu",
+          soChuong: "330 chương",
+          diem: "4.5",
+          thoiGian: "1 giờ trước",
+          slotBia: "bia-truyen-08",
+          slotMinhHoa: "minh-hoa-truyen-08",
+          moTa: "Ba thước thanh phong mở đường, chém tan màn sương mù cổ đại để tìm lại truyền thừa Kiếm Tông.",
+          tabs: ["decu", "moi"],
+          hoiVien: true
+        }
+      ];
+
+      /* Trạng thái người dùng */
+      let linhThach = 1250;
+      let nguyetPhieu = 18;
+      let goiChon = { stones: 500, price: "50.000đ" };
+      let phuongThuc = "Chuyển khoản QR";
+      let heSoThuong = 1;
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      /* --------------------------------------------------------------------
+         2. THÔNG BÁO NỔI (TOAST) TIẾNG VIỆT
+         -------------------------------------------------------------------- */
+      function hienThongBao(noiDung) {
+        const box = $("#toaster");
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.textContent = noiDung;
+        box.appendChild(toast);
+        setTimeout(() => toast.remove(), 3200);
+      }
+
+      /* --------------------------------------------------------------------
+         3. CHUYỂN GIAO DIỆN SÁNG / TỐI & LƯU VÀO LOCALSTORAGE
+         -------------------------------------------------------------------- */
+      const rootHtml = document.documentElement;
+      const themeToggle = $("#themeToggle");
+
+      function apDungGiaoDien(theme) {
+        const laToi = theme === "dark";
+        if (laToi) rootHtml.setAttribute("data-theme", "dark");
+        else rootHtml.removeAttribute("data-theme");
+        themeToggle.setAttribute("aria-pressed", String(laToi));
+        $("#themeIcon").textContent = laToi ? "🌙" : "☀️";
+        $("#themeText").textContent = laToi ? "Tối" : "Sáng";
+        localStorage.setItem("tiencac_theme", theme);
+      }
+
+      apDungGiaoDien(localStorage.getItem("tiencac_theme") || "light");
+
+      function doiGiaoDien() {
+        const hienTai = rootHtml.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        apDungGiaoDien(hienTai === "dark" ? "light" : "dark");
+      }
+      themeToggle.addEventListener("click", doiGiaoDien);
+      $("#mobileThemeBtn").addEventListener("click", doiGiaoDien);
+
+      /* --------------------------------------------------------------------
+         4. DROPDOWN THỂ LOẠI & MENU TRƯỢT TRÊN ĐIỆN THOẠI
+         -------------------------------------------------------------------- */
+      const genreToggle = $("#genreToggle");
+      const genreMenu = $("#genreMenu");
+
+      genreToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const mo = !genreMenu.hidden;
+        genreMenu.hidden = mo;
+        genreToggle.setAttribute("aria-expanded", String(!mo));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#genreDropdown")) {
+          genreMenu.hidden = true;
+          genreToggle.setAttribute("aria-expanded", "false");
+        }
+        if (!e.target.closest(".search-wrapper")) {
+          $("#searchResults").hidden = true;
+          $("#mobileSearchResults").hidden = true;
+        }
+      });
+
+      const backdrop = $("#globalBackdrop");
+      const navDrawer = $("#navDrawer");
+      const accountDrawer = $("#accountDrawer");
+
+      function dongTatCaDrawer() {
+        navDrawer.classList.remove("is-open");
+        accountDrawer.classList.remove("is-open");
+        navDrawer.setAttribute("aria-hidden", "true");
+        accountDrawer.setAttribute("aria-hidden", "true");
+        backdrop.hidden = true;
+      }
+
+      $("#openNavBtn").addEventListener("click", () => {
+        dongTatCaDrawer();
+        navDrawer.classList.add("is-open");
+        navDrawer.setAttribute("aria-hidden", "false");
+        backdrop.hidden = false;
+      });
+      $("#closeNavBtn").addEventListener("click", dongTatCaDrawer);
+
+      function moHoSo() {
+        dongTatCaDrawer();
+        accountDrawer.classList.add("is-open");
+        accountDrawer.setAttribute("aria-hidden", "false");
+        backdrop.hidden = false;
+      }
+      $("#openAccountBtn").addEventListener("click", moHoSo);
+      $("#btnQuickAccount").addEventListener("click", moHoSo);
+      $("#closeAccountBtn").addEventListener("click", dongTatCaDrawer);
+      backdrop.addEventListener("click", dongTatCaDrawer);
+
+      $("#mobileSearchToggle").addEventListener("click", () => {
+        $("#mobileSearchBar").classList.toggle("is-open");
+      });
+
+      /* --------------------------------------------------------------------
+         5. TÌM KIẾM GỢI Ý TRUYỆN THEO THỜI GIAN THỰC (#searchResults)
+         -------------------------------------------------------------------- */
+      function boDauTiengViet(str) {
+        return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      }
+
+      function ganSuKienTimKiem(inputEl, resultEl) {
+        inputEl.addEventListener("input", () => {
+          const tuKhoa = boDauTiengViet(inputEl.value.trim());
+          if (!tuKhoa) {
+            resultEl.hidden = true;
+            resultEl.innerHTML = "";
+            return;
+          }
+          const ketQua = TRUYEN_MAU.filter(
+            (t) => boDauTiengViet(t.ten).includes(tuKhoa) || boDauTiengViet(t.tacGia).includes(tuKhoa)
+          );
+          if (!ketQua.length) {
+            resultEl.innerHTML = `<div class="search-item"><p style="font-size:12px;">Không tìm thấy bộ truyện phù hợp.</p></div>`;
+            resultEl.hidden = false;
+            return;
+          }
+          resultEl.innerHTML = ketQua.map((t) => `
+            <div class="search-item" data-story-id="${t.id}">
+              <!-- TODO: thêm ảnh sau -->
+              <div class="img-slot search-thumb" data-img-slot="${t.slotBia}">
+                <span class="slot-code" style="font-size:8px;">Bìa</span>
+              </div>
+              <div class="search-info">
+                <h4>${t.ten}</h4>
+                <p>${t.tacGia} • ${t.theLoai} • ${t.trangThai}</p>
+              </div>
+            </div>
+          `).join("");
+          resultEl.hidden = false;
+
+          resultEl.querySelectorAll(".search-item[data-story-id]").forEach((el) => {
+            el.addEventListener("click", () => {
+              const truyen = TRUYEN_MAU.find((x) => x.id === el.dataset.storyId);
+              if (truyen) moModal("unlock", truyen);
+              resultEl.hidden = true;
+            });
+          });
+        });
+      }
+
+      ganSuKienTimKiem($("#searchInput"), $("#searchResults"));
+      ganSuKienTimKiem($("#mobileSearchInput"), $("#mobileSearchResults"));
+
+      /* --------------------------------------------------------------------
+         6. SLIDER BANNER CHÍNH
+         -------------------------------------------------------------------- */
+      const slides = $$("#heroSlider .hero-slide");
+      const dotsBox = $("#heroDots");
+      let chiSoSlide = 0;
+
+      slides.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.className = "hero-dot" + (idx === 0 ? " is-active" : "");
+        dot.setAttribute("aria-label", `Chuyển đến banner ${idx + 1}`);
+        dot.addEventListener("click", () => { chiSoSlide = idx; capNhatSlider(); });
+        dotsBox.appendChild(dot);
+      });
+
+      function capNhatSlider() {
+        const tong = slides.length;
+        slides.forEach((s, i) => {
+          const lech = (i - chiSoSlide + tong) % tong;
+          if (lech === 0) {
+            s.style.transform = "translateX(0) scale(1)";
+            s.style.opacity = "1";
+            s.style.zIndex = "3";
+          } else if (lech === 1) {
+            s.style.transform = "translateX(55%) scale(0.84)";
+            s.style.opacity = "0.55";
+            s.style.zIndex = "2";
+          } else {
+            s.style.transform = "translateX(-55%) scale(0.84)";
+            s.style.opacity = "0.55";
+            s.style.zIndex = "2";
+          }
+        });
+        $$(".hero-dot").forEach((d, i) => d.classList.toggle("is-active", i === chiSoSlide));
+      }
+      capNhatSlider();
+      setInterval(() => { chiSoSlide = (chiSoSlide + 1) % slides.length; capNhatSlider(); }, 5000);
+
+      /* --------------------------------------------------------------------
+         7. DỰNG THẺ TRUYỆN & KẾT XUẤT CÁC KHU VỰC
+         -------------------------------------------------------------------- */
+      function taoTheTruyen(truyen, thuTu = null, laHoiVien = false) {
+        const badgeTrangThai = truyen.trangThai === "Đã Hoàn"
+          ? `<span class="tag-trang-thai tag-trang-thai--hoan">Đã Hoàn</span>`
+          : `<span class="tag-trang-thai">Đang ra</span>`;
+        const badgeThuTu = thuTu !== null
+          ? `<span class="rank-badge rank-badge--${thuTu}">${thuTu}</span>`
+          : "";
+        const badgeHoiVien = laHoiVien ? `<span class="tag-hoi-vien">Hội viên</span>` : "";
+
+        return `
+          <article class="book-card" data-story-id="${truyen.id}">
+            <div class="book-cover">
+              ${badgeTrangThai}
+              ${badgeHoiVien}
+              <!-- TODO: thêm ảnh sau - Bìa truyện ${truyen.ten} -->
+              <div class="img-slot" data-img-slot="${laHoiVien ? "bia-hoi-vien-" + truyen.slotBia.slice(-2) : truyen.slotBia}">
+                <span class="slot-code">${laHoiVien ? "bia-hoi-vien-" + truyen.slotBia.slice(-2) : truyen.slotBia}</span>
+                <span class="slot-desc">200×300</span>
+              </div>
+              ${badgeThuTu}
+            </div>
+            <h3 class="book-title">${truyen.ten}</h3>
+            <div class="book-meta">
+              <span>${truyen.theLoai}</span>
+              <span>★ ${truyen.diem}</span>
+            </div>
+          </article>
+        `;
+      }
+
+      /* Bảng xếp hạng chia tab */
+      function ketXuatXepHang(loai) {
+        const ds = TRUYEN_MAU.filter((t) => t.tabs.includes(loai));
+        $("#rankingGrid").innerHTML = ds.map((t, i) => taoTheTruyen(t, i + 1)).join("");
+      }
+      ketXuatXepHang("decu");
+
+      $$("[data-rank-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $$("[data-rank-tab]").forEach((b) => {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-selected", "true");
+          ketXuatXepHang(btn.dataset.rankTab);
+          $("#rankingGrid").scrollLeft = 0;
+        });
+      });
+
+      /* Carousel Truyện mới ra mắt */
+      $("#newCarousel").innerHTML = TRUYEN_MAU.map((t) => taoTheTruyen(t)).join("");
+
+      /* Hỗ trợ kéo thả ngang & nút mũi tên cho Carousel */
+      function kichHoatCuonNgang(trackEl, prevBtn, nextBtn, choKeoChuot = false) {
+        prevBtn.addEventListener("click", () => { trackEl.scrollLeft -= 340; });
+        nextBtn.addEventListener("click", () => { trackEl.scrollLeft += 340; });
+        if (!choKeoChuot) return;
+
+        let dangKeo = false, diemBatDau = 0, viTriCuon = 0, daDiChuyen = false;
+        trackEl.addEventListener("pointerdown", (e) => {
+          dangKeo = true;
+          daDiChuyen = false;
+          diemBatDau = e.clientX;
+          viTriCuon = trackEl.scrollLeft;
+          trackEl.classList.add("is-dragging");
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!dangKeo) return;
+          const lech = e.clientX - diemBatDau;
+          if (Math.abs(lech) > 5) daDiChuyen = true;
+          trackEl.scrollLeft = viTriCuon - lech;
+        });
+        window.addEventListener("pointerup", () => {
+          dangKeo = false;
+          trackEl.classList.remove("is-dragging");
+        });
+        trackEl.addEventListener("click", (e) => {
+          if (daDiChuyen) e.preventDefault();
+        }, true);
+      }
+
+      kichHoatCuonNgang($("#rankingGrid"), $("#rankPrev"), $("#rankNext"), false);
+      kichHoatCuonNgang($("#newCarousel"), $("#newPrev"), $("#newNext"), true);
+
+      /* Danh sách Mới lên chương */
+      $("#chapterList").innerHTML = TRUYEN_MAU.map((t) => `
+        <div class="chapter-row">
+          <span class="chapter-row__genre">${t.theLoai}</span>
+          <span class="chapter-row__name">${t.ten} <small style="font-weight:500;color:var(--chu-phu);">(${t.trangThai})</small></span>
+          <span class="chapter-row__chap" data-unlock-id="${t.id}">${t.chuongMoi}</span>
+          <span class="chapter-row__author">${t.tacGia}</span>
+          <span class="chapter-row__time">${t.thoiGian}</span>
+        </div>
+      `).join("");
+
+      /* Khu vực Sách hội viên */
+      $("#memberGrid").innerHTML = TRUYEN_MAU.filter((t) => t.hoiVien)
+        .concat(TRUYEN_MAU.slice(0, 2))
+        .slice(0, 8)
+        .map((t) => taoTheTruyen(t, null, true))
+        .join("");
+
+      /* Khám phá theo thể loại (có kèm ô ảnh minh họa bên trong truyện) */
+      function ketXuatTheoTheLoai(cat) {
+        const ds = TRUYEN_MAU.filter((t) => t.cat === cat);
+        const hienThi = ds.length ? ds : TRUYEN_MAU.slice(0, 2);
+        $("#catGrid").innerHTML = hienThi.map((t) => `
+          <article class="cat-card">
+            <div class="cat-card__cover">
+              <span class="tag-trang-thai ${t.trangThai === "Đã Hoàn" ? "tag-trang-thai--hoan" : ""}">${t.trangThai}</span>
+              <!-- TODO: thêm ảnh sau - Bìa truyện ${t.ten} -->
+              <div class="img-slot" data-img-slot="${t.slotBia}">
+                <span class="slot-code">${t.slotBia}</span>
+                <span class="slot-desc">120×180</span>
+              </div>
+            </div>
+            <div class="cat-card__body">
+              <h3 class="cat-card__title">${t.ten}</h3>
+              <p class="cat-card__desc">${t.moTa}</p>
+              <!-- TODO: thêm ảnh sau - Ảnh minh họa bên trong truyện ${t.ten} -->
+              <div class="illus-slot cat-card__illus" data-illus-slot="${t.slotMinhHoa}">
+                <span class="slot-code">${t.slotMinhHoa}</span>
+                <span class="slot-desc">Ảnh minh họa cảnh trong truyện</span>
+              </div>
+              <div class="cat-card__footer">
+                <span>★ ${t.diem} • ${t.soChuong}</span>
+                <button class="btn btn--vien" style="padding: 5px 10px; font-size: 12px;" data-unlock-id="${t.id}">Đọc thử</button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
+      ketXuatTheoTheLoai("tien-hiep");
+
+      $$("#catTabs .cat-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          $$("#catTabs .cat-tab").forEach((x) => x.classList.remove("is-active"));
+          tab.classList.add("is-active");
+          ketXuatTheoTheLoai(tab.dataset.cat);
+        });
+      });
+
+      /* Lọc nhanh khi bấm vào thẻ thể loại */
+      $$("[data-filter]").forEach((link) => {
+        link.addEventListener("click", () => {
+          const cat = link.dataset.filter;
+          const matchingTab = $(`#catTabs [data-cat="${cat}"]`);
+          if (matchingTab) matchingTab.click();
+          genreMenu.hidden = true;
+          dongTatCaDrawer();
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         8. MODAL MỞ KHÓA CHƯƠNG & NẠP LINH THẠCH
+         -------------------------------------------------------------------- */
+      const actionModal = $("#actionModal");
+      const unlockPanel = $("#unlockPanel");
+      const topupPanel = $("#topupPanel");
+
+      function chuyenTabModal(cheDo) {
+        const laMoKhoa = cheDo === "unlock";
+        unlockPanel.hidden = !laMoKhoa;
+        topupPanel.hidden = laMoKhoa;
+        $("#switchUnlockTab").className = laMoKhoa ? "btn btn--ngoc" : "btn btn--vien";
+        $("#switchTopupTab").className = !laMoKhoa ? "btn btn--ngoc" : "btn btn--vien";
+      }
+
+      function moModal(cheDo = "topup", truyen = TRUYEN_MAU[0]) {
+        dongTatCaDrawer();
+        $("#unlockStoryName").textContent = truyen.ten;
+        $("#unlockChapName").textContent = truyen.chuongMoi;
+        chuyenTabModal(cheDo);
+        actionModal.hidden = false;
+      }
+
+      function dongModal() { actionModal.hidden = true; }
+
+      $("#switchUnlockTab").addEventListener("click", () => chuyenTabModal("unlock"));
+      $("#switchTopupTab").addEventListener("click", () => chuyenTabModal("topup"));
+      $("#closeModalBtn").addEventListener("click", dongModal);
+      $("#modalBackdrop").addEventListener("click", dongModal);
+
+      $("#btnQuickTopup").addEventListener("click", () => moModal("topup"));
+      $("#openVipModalBtn").addEventListener("click", () => moModal("topup"));
+      $("#drawerOpenTopupBtn").addEventListener("click", () => moModal("topup"));
+      $("#mobileTopupBtn").addEventListener("click", () => moModal("topup"));
+      $("#drawerOpenUnlockBtn").addEventListener("click", () => moModal("unlock", TRUYEN_MAU[0]));
+
+      $("#btnHistoryQuick").addEventListener("click", () => {
+        hienThongBao("Gần đây đạo hữu đang đọc: Huyền Giám Tiên Tộc (Chương 841)");
+      });
+
+      /* Bắt sự kiện click vào thẻ truyện hoặc tên chương */
+      document.addEventListener("click", (e) => {
+        const chapEl = e.target.closest("[data-unlock-id]");
+        const cardEl = e.target.closest(".book-card[data-story-id]");
+        const id = chapEl ? chapEl.dataset.unlockId : (cardEl ? cardEl.dataset.storyId : null);
+        if (id) {
+          const truyen = TRUYEN_MAU.find((t) => t.id === id);
+          if (truyen) moModal("unlock", truyen);
+        }
+      });
+
+      function capNhatSoDu() {
+        $("#stoneBalance").textContent = linhThach.toLocaleString("vi-VN");
+        $("#ticketBalance").textContent = nguyetPhieu.toLocaleString("vi-VN");
+      }
+
+      $("#confirmUnlockBtn").addEventListener("click", () => {
+        if (linhThach < 15) {
+          hienThongBao("Linh Thạch không đủ, vui lòng nạp thêm!");
+          chuyenTabModal("topup");
+          return;
+        }
+        linhThach -= 15;
+        capNhatSoDu();
+        dongModal();
+        hienThongBao(`Đã mở khóa ${$("#unlockChapName").textContent} (-15 Linh Thạch)`);
+      });
+
+      $("#drawerVoteBtn").addEventListener("click", () => {
+        if (nguyetPhieu <= 0) {
+          hienThongBao("Đạo hữu đã hết Nguyệt Phiếu trong tháng.");
+          return;
+        }
+        nguyetPhieu -= 1;
+        capNhatSoDu();
+        hienThongBao("Đã tặng 1 Nguyệt Phiếu ủng hộ tác giả!");
+      });
+
+      /* Chọn gói Linh Thạch & Phương thức thanh toán */
+      function capNhatTomTatNap() {
+        const tongNhan = Math.round(goiChon.stones * heSoThuong);
+        $("#paymentSummary").textContent = `${phuongThuc} — ${goiChon.price}`;
+        $("#rewardStones").textContent = tongNhan.toLocaleString("vi-VN");
+      }
+
+      $$("#packGrid .pack-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $$("#packGrid .pack-item").forEach((x) => x.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          goiChon = { stones: Number(btn.dataset.stones), price: btn.dataset.price };
+          capNhatTomTatNap();
+        });
+      });
+
+      $$("#pmGrid .pm-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $$("#pmGrid .pm-btn").forEach((x) => x.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          phuongThuc = btn.dataset.pm;
+          capNhatTomTatNap();
+        });
+      });
+
+      $("#applyGiftBtn").addEventListener("click", () => {
+        const ma = $("#giftInput").value.trim().toUpperCase();
+        if (ma === "TIENGIOI") {
+          heSoThuong = 1.1;
+          capNhatTomTatNap();
+          hienThongBao("Áp dụng mã TIENGIOI thành công: Tặng thêm 10% Linh Thạch!");
+        } else {
+          heSoThuong = 1;
+          capNhatTomTatNap();
+          hienThongBao("Mã quà tặng không hợp lệ (gợi ý: TIENGIOI).");
+        }
+      });
+
+      $("#confirmTopupBtn").addEventListener("click", () => {
+        const congThem = Math.round(goiChon.stones * heSoThuong);
+        linhThach += congThem;
+        capNhatSoDu();
+        dongModal();
+        hienThongBao(`Nạp thành công +${congThem.toLocaleString("vi-VN")} Linh Thạch qua ${phuongThuc}!`);
+      });
+
+      /* Phím Escape để đóng Drawer / Modal */
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          dongTatCaDrawer();
+          dongModal();
+          genreMenu.hidden = true;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
